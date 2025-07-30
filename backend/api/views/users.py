@@ -16,8 +16,6 @@ def create_user(request):
             email=data['email'],
             password=data['password']
         )
-        print("User created successfully. ID: ", user.id)
-        return JsonResponse({'user': model_to_dict(user)})
+        return JsonResponse({'user': model_to_dict(user)}, status=201)
     except Exception as e:
-        print("Error creating user: ", e)
         return JsonResponse({'error': str(e)}, status=500)
