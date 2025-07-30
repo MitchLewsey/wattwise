@@ -9,7 +9,6 @@ import json
 
 from ..lib.token import generate_token
 
-from django.contrib.auth.models import User  # or your custom User model
 
 @csrf_exempt
 def get_all_posts(request):
