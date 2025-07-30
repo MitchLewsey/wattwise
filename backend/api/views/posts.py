@@ -1,13 +1,12 @@
-from ..models.post import Post
 
-# views/posts_controller.py
+import json
 
 from django.views.decorators.csrf import csrf_exempt
 from django.http import JsonResponse
 from django.forms.models import model_to_dict
-import json
 
 from ..lib.token import generate_token, token_required
+from ..models.post import Post
 
 @token_required
 @csrf_exempt
@@ -18,7 +17,6 @@ def get_all_posts(request):
     posts = Post.objects.all()
     post_list = [model_to_dict(post) for post in posts]
 
-    # In real apps, get user from request.session or auth
     user_id = request.GET.get('user_id', 1)  # Hardcoded fallback for now
     token = generate_token(user_id)
 
@@ -45,4 +43,4 @@ def create_post(request):
         return JsonResponse({'message': 'Post created', 'token': token}, status=201)
 
     except (KeyError, json.JSONDecodeError) as e:
-        return JsonResponse({'error': 'Invalid input'}, status=400)
+        return JsonResponse({'error': f'Invalid input {e}'}, status=400)

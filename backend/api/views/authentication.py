@@ -1,6 +1,7 @@
+import json
+
 from django.views.decorators.csrf import csrf_exempt
 from django.http import JsonResponse
-import json
 
 from ..models.user import User
 from ..lib.token import generate_token, token_required
@@ -26,7 +27,7 @@ def create_token(request):
         return JsonResponse({'token': token}, status=201)
         
     except (KeyError, json.JSONDecodeError) as e:
-        return JsonResponse({'error': 'Invalid input'}, status=400)
+        return JsonResponse({'error': f'Invalid input. {e}'}, status=400)
 
 # Example of how to use the token_required decorator
 @csrf_exempt

@@ -1,7 +1,8 @@
+import json
+
 from django.views.decorators.csrf import csrf_exempt
 from django.http import JsonResponse
 from django.forms.models import model_to_dict
-import json
 
 from ..models.user import User
 
@@ -17,5 +18,5 @@ def create_user(request):
             password=data['password']
         )
         return JsonResponse({'user': model_to_dict(user)}, status=201)
-    except Exception as e:
+    except KeyError as e:
         return JsonResponse({'error': str(e)}, status=500)
