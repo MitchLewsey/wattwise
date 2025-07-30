@@ -1,7 +1,9 @@
 from django.urls import path
-from .views import hello_view, return_post
+from .views.hello import hello_view
+from .views.posts_controller import get_all_posts, create_post
 
 urlpatterns = [
     path('hello/', hello_view),
-    path('posts/', return_post),
+    path('posts/', get_all_posts),
+    path('posts/create', create_post)
 ]
