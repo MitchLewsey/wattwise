@@ -1,9 +1,13 @@
 # lib/token.py
+import os
+from dotenv import load_dotenv
 
 import jwt
 from datetime import datetime, timedelta
 
-SECRET_KEY = "your_secret_key"  # Ideally use Django settings
+load_dotenv()
+
+SECRET_KEY = os.getenv('JWT_SECRET_KEY')
 
 def generate_token(user_id):
     payload = {

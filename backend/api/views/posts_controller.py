@@ -7,7 +7,7 @@ from django.http import JsonResponse
 from django.forms.models import model_to_dict
 import json
 
-from lib.token import generate_token
+from ..lib.token import generate_token
 
 from django.contrib.auth.models import User  # or your custom User model
 
