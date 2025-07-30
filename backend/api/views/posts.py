@@ -7,9 +7,9 @@ from django.http import JsonResponse
 from django.forms.models import model_to_dict
 import json
 
-from ..lib.token import generate_token
+from ..lib.token import generate_token, token_required
 
-
+@token_required
 @csrf_exempt
 def get_all_posts(request):
     if request.method != 'GET':
@@ -25,6 +25,7 @@ def get_all_posts(request):
     return JsonResponse({'posts': post_list, 'token': token})
 
 
+@token_required
 @csrf_exempt
 def create_post(request):
     if request.method != 'POST':

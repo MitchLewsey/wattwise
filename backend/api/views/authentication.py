@@ -1,0 +1,45 @@
+from django.views.decorators.csrf import csrf_exempt
+from django.http import JsonResponse
+import json
+
+from ..models.user import User
+from ..lib.token import generate_token, token_required
+
+@csrf_exempt
+def create_token(request):
+    """Login endpoint - equivalent to your Express create_token function"""
+    if request.method != 'POST':
+        return JsonResponse({'error': 'Method not allowed'}, status=405)
+    
+    try:
+        data = json.loads(request.body)
+        email = data.get('email')
+        password = data.get('password')
+        
+        user = User.objects.filter(email=email).first()
+        print("User: ", user)
+        
+        if not user or user.password != password:
+            return JsonResponse({'error': 'Invalid credentials'}, status=401)
+        
+        token = generate_token(user.id)
+        return JsonResponse({'token': token})
+        
+    except (KeyError, json.JSONDecodeError):
+        return JsonResponse({'error': 'Invalid input'}, status=400)
+
+# Example of how to use the token_required decorator
+@csrf_exempt
+@token_required
+def protected_endpoint(request):
+    """
+    Example protected endpoint that requires authentication
+    This shows how the decorator works - user_id is available in request.user_id
+    """
+    # The decorator has already verified the token and added user_id to request
+    user_id = request.user_id
+    
+    return JsonResponse({
+        'message': 'You are authenticated!',
+        'user_id': user_id
+    })
