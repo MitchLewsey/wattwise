@@ -1,3 +1,7 @@
+"""
+This module contains the views for the users.
+"""
+
 import json
 
 from django.views.decorators.csrf import csrf_exempt
@@ -8,6 +12,9 @@ from ..models.user import User
 
 @csrf_exempt
 def create_user(request):
+    """
+    This view creates a new user in the database.
+    """
     if request.method != 'POST':
         return JsonResponse({'error': 'Method not allowed'}, status=405)
     

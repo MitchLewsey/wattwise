@@ -34,10 +34,10 @@ def create_post(request):
         
         post = Post.objects.create(
             title=data['title'],
-            message=data['message']  # Changed from 'content' to 'message'
+            message=data['message'] 
         )
 
-        user_id = data.get('user_id', 1)  # Again, dummy fallback
+        user_id = data.get('user_id', 1)  # Dummy fallback for now
         token = generate_token(user_id)
 
         return JsonResponse({'message': 'Post created', 'token': token}, status=201)

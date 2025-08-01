@@ -1,3 +1,6 @@
+"""
+This module contains the views for the authentication.
+"""
 import json
 
 from django.views.decorators.csrf import csrf_exempt
@@ -29,9 +32,9 @@ def create_token(request):
     except (KeyError, json.JSONDecodeError) as e:
         return JsonResponse({'error': f'Invalid input. {e}'}, status=400)
 
-# Example of how to use the token_required decorator
+# Example of how to use the token_required decorator - not critical for now
 @csrf_exempt
-@token_required
+@token_required # Adding this decorator to the endpoint will require the user to be authenticated to access the endpoint
 def protected_endpoint(request):
     """
     Example protected endpoint that requires authentication

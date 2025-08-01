@@ -1,4 +1,8 @@
 # lib/token.py
+"""
+This module contains functions to generate and verify JWT tokens for authentication.
+"""
+
 import os
 from dotenv import load_dotenv
 from functools import wraps
@@ -12,6 +16,7 @@ load_dotenv()
 SECRET_KEY = os.getenv('JWT_SECRET_KEY') or 'your-secret-key-here-change-in-production'
 
 def generate_token(user_id):
+    """Generate a JWT token for a given user_id"""
     payload = {
         'user_id': user_id,
         'exp': datetime.now() + timedelta(hours=1),
@@ -35,7 +40,7 @@ def verify_token(token):
 
 def token_required(view_func):
     """
-    Django decorator equivalent to Express tokenChecker middleware
+    Django decorator to check if the user is authenticated using a JWT token
     Extracts token from Authorization header, verifies it, and adds user_id to request
     """
     @wraps(view_func)
