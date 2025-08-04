@@ -1,4 +1,6 @@
 """
+You very likely wont need to change anything in this file.
+
 ASGI config for backend project.
 
 It exposes the ASGI callable as a module-level variable named ``application``.

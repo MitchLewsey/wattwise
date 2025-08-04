@@ -3,6 +3,15 @@
 import os
 import sys
 
+"""
+You very likely wont need to change anything in this file.
+
+This file is used to run the Django development server.
+
+You can run the server with:
+python manage.py runserver
+
+"""
 
 def main():
     """Run administrative tasks."""
