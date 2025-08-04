@@ -30,7 +30,7 @@ def test_create_user_missing_fields():
     response = client.post('/api/users', {
         'email': 'test@test.com'
     }, content_type='application/json')
-    assert response.status_code == 500
+    assert response.status_code == 400
     assert response.json()['error'] == 'Email and password are required'
 
     # Verify user was not created in the test database
