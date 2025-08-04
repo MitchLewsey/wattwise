@@ -2,6 +2,14 @@
 
 Django backed React application for social posting !
 
+## Documentation
+
+[More documentation of the codebase and its architecture can be found here.](./DOCUMENTATION.md)
+It's recommended you all read the suggested docs _after making sure the whole
+setup below worked for everyone_. Then work together on a diagram describing how
+the application works.
+
+
 ### Setup Instructions
 
 1. **Clone the repository**
@@ -93,7 +101,7 @@ Django backed React application for social posting !
    - Backend API: http://localhost:8000/api
    - Frontend: http://localhost:5174
 
-## 🏗️ Project Structure
+## Project Structure
 
 This repo contains two applications:
 
@@ -123,87 +131,3 @@ acebook_django/
 └── requirements.txt        # Python dependencies
 ```
 
-## 📚 Documentation
-
-[More documentation of the codebase and its architecture can be found here.](./DOCUMENTATION.md)
-It's recommended you all read the suggested docs _after making sure the whole
-setup below worked for everyone_. Then work together on a diagram describing how
-the application works.
-
-## 🧪 Testing
-
-### Backend Testing (Django)
-```bash
-cd backend
-pytest                    # Run all tests
-pytest api/tests/         # Run specific test directory
-pytest -v                 # Verbose output
-```
-
-### Frontend Testing (React)
-```bash
-cd frontend
-npm test                  # Run tests
-npm run test:watch        # Run tests in watch mode
-```
-
-## 🔧 Development Workflow
-
-### Making Changes
-1. Edit your code
-2. Run tests: `pytest` (backend) or `npm test` (frontend)
-3. Test manually with both servers running
-4. Commit your changes
-
-### Adding New Features
-1. **Backend**: Define models, create views, add URLs, write tests
-2. **Frontend**: Create components, add pages, update services
-
-## 🐛 Common Issues
-
-### Database Connection
-- **Error**: `connection to server failed`
-- **Solution**: Check PostgreSQL is running and credentials are correct
-
-### Import Errors
-- **Error**: `ModuleNotFoundError`
-- **Solution**: Make sure virtual environment is activated
-
-### Frontend Build Issues
-- **Error**: `npm install` fails
-- **Solution**: Check Node.js version and clear npm cache
-
-## 📡 API Endpoints
-
-### Authentication
-- `POST /api/tokens` - Login (returns JWT token)
-- `POST /api/users` - Create new user account
-
-### Posts
-- `GET /api/posts` - Get all posts
-- `POST /api/posts` - Create new post
-
-### Protected Routes
-- All endpoints require valid JWT token in Authorization header
-
-## 🔐 Authentication
-
-The application uses JWT (JSON Web Tokens) for authentication:
-- Tokens expire after 10 minutes
-- Stored in browser localStorage
-- Required for accessing protected endpoints
-
-## 🚀 Deployment
-
-### Backend (Django)
-- Set `DEBUG=False` in production
-- Use environment variables for secrets
-- Configure production database
-
-### Frontend (React)
-- Build for production: `npm run build`
-- Serve static files from web server
-
-## 📝 License
-
-This project is for educational purposes.
