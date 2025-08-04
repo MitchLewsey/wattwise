@@ -10,37 +10,34 @@ from ..models.post import Post
 
 @token_required
 @csrf_exempt
-def get_all_posts(request):
-    if request.method != 'GET':
-        return JsonResponse({'error': 'Method not allowed'}, status=405)
+def posts(request):
+    """Handle both GET (get all posts) and POST (create post) requests"""
+    
+    if request.method == 'GET':
+        posts = Post.objects.all()
+        post_list = [model_to_dict(post) for post in posts]
 
-    posts = Post.objects.all()
-    post_list = [model_to_dict(post) for post in posts]
-
-    user_id = request.GET.get('user_id', 1)  # Hardcoded fallback for now
-    token = generate_token(user_id)
-
-    return JsonResponse({'posts': post_list, 'token': token})
-
-
-@token_required
-@csrf_exempt
-def create_post(request):
-    if request.method != 'POST':
-        return JsonResponse({'error': 'Method not allowed'}, status=405)
-
-    try:
-        data = json.loads(request.body)
-        
-        post = Post.objects.create(
-            title=data['title'],
-            message=data['message'] 
-        )
-
-        user_id = data.get('user_id', 1)  # Dummy fallback for now
+        user_id = request.GET.get('user_id', 1)  # Hardcoded fallback for now
         token = generate_token(user_id)
 
-        return JsonResponse({'message': 'Post created', 'token': token}, status=201)
+        return JsonResponse({'posts': post_list, 'token': token})
+    
+    elif request.method == 'POST':
+        try:
+            data = json.loads(request.body)
+            
+            post = Post.objects.create(
+                title=data['title'],
+                message=data['message'] 
+            )
 
-    except (KeyError, json.JSONDecodeError) as e:
-        return JsonResponse({'error': f'Invalid input {e}'}, status=400)
+            user_id = data.get('user_id', 1)  # Dummy fallback for now
+            token = generate_token(user_id)
+
+            return JsonResponse({'message': 'Post created', 'token': token}, status=201)
+
+        except (KeyError, json.JSONDecodeError) as e:
+            return JsonResponse({'error': f'Invalid input {e}'}, status=400)
+    
+    else:
+        return JsonResponse({'error': 'Method not allowed'}, status=405)
