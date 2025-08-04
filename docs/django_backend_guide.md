@@ -125,7 +125,7 @@ __Yet to be implemented...__
 
 ### 1. **Making Changes**
 1. Edit your code
-2. Run tests: `python -m pytest`
+2. Run tests: `python -m pytest` or just `pytest` from your venv
 3. Test manually with the server running
 4. Commit your changes
 

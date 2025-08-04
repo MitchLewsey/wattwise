@@ -10,7 +10,7 @@ setup below worked for everyone_. Then work together on a diagram describing how
 the application works.
 
 
-### Setup Instructions
+## Setup Instructions
 
 1. **Clone the repository**
    ```bash
