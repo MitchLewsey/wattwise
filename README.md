@@ -6,7 +6,7 @@ Django backed React application for social posting !
 
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/makersacademy/acebook_django_react
    cd acebook_django
    ```
 
