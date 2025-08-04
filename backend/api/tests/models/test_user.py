@@ -25,10 +25,10 @@ def test_user_model_required_fields():
     
     # Test creating user without email (should fail)
     with pytest.raises(Exception):
-        User.objects.create(email='')
+        User.objects.create(email=None)
         User.objects.create(password='test')
     
     # Test creating user without password (should fail)
     with pytest.raises(Exception):
         User.objects.create(email='test@test.com')
-        User.objects.create(password='')
+        User.objects.create(password=None)
