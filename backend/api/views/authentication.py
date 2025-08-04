@@ -11,7 +11,7 @@ from ..lib.token import generate_token, token_required
 
 @csrf_exempt
 def create_token(request):
-    """Login endpoint - equivalent to your Express create_token function"""
+    """Login endpoint - creates a token for a user"""
     if request.method != 'POST':
         return JsonResponse({'error': 'Method not allowed'}, status=405)
     

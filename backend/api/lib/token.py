@@ -9,7 +9,7 @@ from functools import wraps
 from django.http import JsonResponse
 
 import jwt
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 load_dotenv()
 
@@ -17,10 +17,11 @@ SECRET_KEY = os.getenv('JWT_SECRET_KEY') or 'your-secret-key-here-change-in-prod
 
 def generate_token(user_id):
     """Generate a JWT token for a given user_id"""
+    now = datetime.now(timezone.utc)
     payload = {
         'user_id': user_id,
-        'exp': datetime.now() + timedelta(hours=1),
-        'iat': datetime.now(),
+        'exp': now + timedelta(minutes=10),
+        'iat': now,
     }
     token = jwt.encode(payload, SECRET_KEY, algorithm='HS256')
     return token
@@ -29,14 +30,17 @@ def verify_token(token):
     """Verify JWT token and return user_id if valid"""
     try:
         payload = jwt.decode(token, SECRET_KEY, algorithms=['HS256'])
+        
         user_id = payload.get('user_id')
         if not user_id:
             raise jwt.InvalidTokenError("No user_id claim in JWT token")
+        
         return user_id
     except jwt.ExpiredSignatureError:
         return None
-    except jwt.InvalidTokenError as e:
+    except jwt.InvalidTokenError:
         return None
+
 
 def token_required(view_func):
     """
@@ -60,7 +64,7 @@ def token_required(view_func):
         try:
             # Verify token and get user_id
             user_id = verify_token(token)
-            
+
             if not user_id:
                 return JsonResponse({'message': 'auth error'}, status=401)
             
