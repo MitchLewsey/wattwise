@@ -19,6 +19,9 @@ def create_token(request):
         data = json.loads(request.body)
         email = data.get('email')
         password = data.get('password')
+
+        if not email or not password:
+            return JsonResponse({'error': 'Email and password are required'}, status=400)
         
         user = User.objects.filter(email=email).first()
         
