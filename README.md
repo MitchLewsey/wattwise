@@ -82,7 +82,7 @@ the application works.
 
    **Backend** - Create a file `backend/.env` with:
    ```
-   JWT_SECRET_KEY="your-secret-key-here"
+   JWT_SECRET_KEY="your-team-name-key"
    DEBUG=True
    ```
 
