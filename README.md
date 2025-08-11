@@ -55,6 +55,9 @@ the application works.
    ```
 
    **Run database migrations:**
+   - Django uses migrations to seed the database, so no need for seed.sql files!
+      - The same goes for all testing, and Django even makes its own DB copy for testing each time - helpful!
+      - Find out more [about django migrations and the ORM here](./docs/database_migrations_vs_seeds.md)
    ```bash
    cd backend
    # you should be in the same folder as manage.py run ls to check
