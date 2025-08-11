@@ -28,7 +28,7 @@ the application works.
 
    **Install Python dependencies:**
    ```bash
-   pip install -r requirements.txt
+   pip install -r backend/requirements.txt
    ```
 
    **Set up PostgreSQL database:**
@@ -40,6 +40,7 @@ the application works.
    - Open `backend/backend/settings.py`
    - Find the `DATABASES` section
    - Update the `USER` field to match your PostgreSQL username:
+      - (Run `psql` to see your username - normally just your machine user like `willoconnell`)
    ```python
    DATABASES = {
        'default': {
@@ -54,10 +55,15 @@ the application works.
    ```
 
    **Run database migrations:**
+   - Django uses migrations to seed the database, so no need for seed.sql files!
+      - The same goes for all testing, and Django even makes its own DB copy for testing each time - helpful!
+      - Find out more [about django migrations and the ORM here](./docs/database_migrations_vs_seeds.md)
    ```bash
    cd backend
+   # you should be in the same folder as manage.py run ls to check
    python manage.py migrate
    ```
+   
 
 3. **Set up the React Frontend**
 
@@ -79,7 +85,7 @@ the application works.
 
    **Backend** - Create a file `backend/.env` with:
    ```
-   JWT_SECRET_KEY="your-secret-key-here"
+   JWT_SECRET_KEY="your-team-name-key"
    DEBUG=True
    ```
 
