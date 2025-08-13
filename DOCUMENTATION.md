@@ -38,7 +38,7 @@ This project follows a **Django + React** architecture:
 - **Framework**: React with Vite
 - **Routing**: React Router
 - **State Management**: React hooks
-- **Testing**: Vitest
+- **Testing**: React Testing Library
 
 ### Communication
 - Frontend makes HTTP requests to Django API
