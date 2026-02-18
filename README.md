@@ -13,12 +13,15 @@ the application works.
 ## Setup Instructions
 
 1. **Use this template**
+
    One person in your team should click on "Use this template" to create a copy of the codebase in their GitHub account.
 
-2. **Add collaborators**
+3. **Add collaborators**
+
    Then, they should add all the other team members as collaborators on their repo.
 
-3. **Clone the repository**
+5. **Clone the repository**
+
    Everyone in the team should now clone the repo to their machine.
 
    > NOTE: the code below is just an example – you'll need to edit it a little by changing <githubuser> to the username of whoever "owns" the copied template.
@@ -28,7 +31,7 @@ the application works.
    cd acebook_django
    ```
 
-4. **Set up the Django Backend**
+7. **Set up the Django Backend**
 
    **Create and activate virtual environment:**
    ```bash
