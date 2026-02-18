@@ -12,13 +12,23 @@ the application works.
 
 ## Setup Instructions
 
-1. **Clone the repository**
+1. **Use this template**
+   One person in your team should click on "Use this template" to create a copy of the codebase in their GitHub account.
+
+2. **Add collaborators**
+   Then, they should add all the other team members as collaborators on their repo.
+
+3. **Clone the repository**
+   Everyone in the team should now clone the repo to their machine.
+
+   > NOTE: the code below is just an example – you'll need to edit it a little by changing <githubuser> to the username of whoever "owns" the copied template.
+   
    ```bash
-   git clone https://github.com/makersacademy/acebook_django_react
+   git clone https://github.com/<githubuser>/acebook_django_react
    cd acebook_django
    ```
 
-2. **Set up the Django Backend**
+4. **Set up the Django Backend**
 
    **Create and activate virtual environment:**
    ```bash
@@ -65,7 +75,7 @@ the application works.
    ```
    
 
-3. **Set up the React Frontend**
+4. **Set up the React Frontend**
 
    **Install Node.js dependencies:**
    ```bash
@@ -76,7 +86,7 @@ the application works.
    **Install an ESLint plugin for your editor**, for example
    [ESLint for VSCode](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
 
-4. **Set up environment variables**
+5. **Set up environment variables**
 
    **Frontend** - Create a file `frontend/.env` with:
    ```
@@ -89,7 +99,7 @@ the application works.
    DEBUG=True
    ```
 
-5. **Start the applications**
+6. **Start the applications**
 
    **Start the Django backend server:**
    ```bash
@@ -103,7 +113,7 @@ the application works.
    npm run dev
    ```
 
-6. **Visit the application**
+7. **Visit the application**
    - Backend API: http://localhost:8000/api
    - Frontend: http://localhost:5174
 
