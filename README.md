@@ -24,7 +24,7 @@ the application works.
 
    Everyone in the team should now clone the repo to their machine.
 
-   > NOTE: the code below is just an example – you'll need to edit it a little by changing <githubuser> to the username of whoever "owns" the copied template.
+   > NOTE: the code below is just an example – you'll need to edit it a little by changing <pre><githubuser></pre> to the username of whoever "owns" the copied template.
    
    ```bash
    git clone https://github.com/<githubuser>/acebook_django_react
