@@ -35,7 +35,7 @@ export function HomePage() {
         // insert logic here for fetching data
       } catch (err) {
         console.error(err);
-        setPostcodeError("Your Postcode could not be fetched at this time")
+        setPostcodeError(["Your Postcode could not be fetched at this time"])
       }
   }
 
@@ -60,7 +60,7 @@ export function HomePage() {
                 onChange={handlePostcodeChange}
               />
                 {postcodeError.map((e) => {
-                  return <p className="errorMessage" key={e.index}>{e}</p>;
+                  return <p className="errorMessage" data-testid="error-message" key={e}>{e}</p>;
                 })}
             <input role="submit-button" id="submit" type="submit" value="Submit" />
           </form>

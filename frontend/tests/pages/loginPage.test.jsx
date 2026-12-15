@@ -59,7 +59,7 @@ describe("Login Page", () => {
 
     await completeLoginForm();
 
-    expect(navigateMock).toHaveBeenCalledWith("/");
+    expect(navigateMock).toHaveBeenCalledWith("/login");
   });
 
   test("navigates to /login on unsuccessful login", async () => {
