@@ -22,7 +22,6 @@ This is where you define your url routes for each view.
 API endpoint definitions:
 ```python
 urlpatterns = [
-    path('posts', posts),           # GET/POST /api/posts
     path('users', create_user),     # POST /api/users
     path('tokens', create_token),   # POST /api/tokens
 ]

@@ -5,14 +5,3 @@ from django.db import migrations
 
 class Migration(migrations.Migration):
 
-    dependencies = [
-        ('api', '0002_user'),
-    ]
-
-    operations = [
-        migrations.RenameField(
-            model_name='post',
-            old_name='content',
-            new_name='message',
-        ),
-    ]

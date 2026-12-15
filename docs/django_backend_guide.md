@@ -54,7 +54,6 @@ def create_token(request):
 ```python
 urlpatterns = [
     path('tokens', create_token),    # POST /api/tokens
-    path('posts', posts),           # GET/POST /api/posts
     path('users', create_user),     # POST /api/users
 ]
 ```

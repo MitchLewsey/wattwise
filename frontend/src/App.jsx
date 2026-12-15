@@ -20,10 +20,6 @@ const router = createBrowserRouter([
     path: "/signup",
     element: <SignupPage />,
   },
-  {
-    path: "/posts",
-    element: <FeedPage />,
-  },
 ]);
 
 function App() {
