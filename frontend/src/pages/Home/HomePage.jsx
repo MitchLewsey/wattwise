@@ -45,7 +45,7 @@ export function HomePage() {
   }
 
   return (
-    <div className="home">
+    <>
       <NavBar/>
       <h1>WattWise</h1>
       <Link to="/signup">Sign Up</Link>
