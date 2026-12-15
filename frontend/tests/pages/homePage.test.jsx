@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { BrowserRouter } from "react-router-dom";
-
+import userEvent from "@testing-library/user-event";
+import { expect, vi } from "vitest";
 import { HomePage } from "../../src/pages/Home/HomePage";
 
 describe("Home Page", () => {
@@ -13,7 +14,7 @@ describe("Home Page", () => {
     );
 
     const heading = screen.getByRole("heading");
-    expect(heading.textContent).toEqual("Welcome to Acebook!");
+    expect(heading.textContent).toEqual("WattWise");
   });
 
   test("Displays a signup link", async () => {
@@ -37,4 +38,72 @@ describe("Home Page", () => {
     const loginLink = screen.getByText("Log In");
     expect(loginLink.getAttribute("href")).toEqual("/login");
   });
+
+  test("Displays a search by postcode form", async () => {
+    render(
+      <BrowserRouter>
+        <HomePage />
+      </BrowserRouter>
+    );
+
+    const postCodeForm = screen.getByRole("textbox");
+    expect(postCodeForm.getAttribute('placeholder')).toEqual('Insert Postcode');
+  });
+
+  test("Displays error if no space in postcode form", async () => {
+    render(<BrowserRouter><HomePage /></BrowserRouter>);
+
+    const user = userEvent.setup();
+    const postCodeInputEl = screen.getByLabelText("Enter your Postcode:");
+    const submitButtonEl = screen.getByRole("submit-button");
+
+    await user.type(postCodeInputEl, "W4444");
+    await user.click(submitButtonEl);
+
+    const errorMessage = screen.getByText("Your Postcode must include a single space");
+    expect(errorMessage).toBeDefined();
+  });
+
+  test("Displays error with more than 8 characters in postcode form", async () => {
+    render(<BrowserRouter><HomePage /></BrowserRouter>);
+
+    const user = userEvent.setup();
+    const postCodeInputEl = screen.getByLabelText("Enter your Postcode:");
+    const submitButtonEl = screen.getByRole("submit-button");
+
+    await user.type(postCodeInputEl, "W4 444444");
+    await user.click(submitButtonEl);
+
+    const errorMessage = screen.getByText("Your Postcode must be between 5 and 8 characters.");
+    expect(errorMessage).toBeDefined();
+  });
+
+  test("Displays error with less than 5 characters in postcode form", async () => {
+    render(<BrowserRouter><HomePage /></BrowserRouter>);
+
+    const user = userEvent.setup();
+    const postCodeInputEl = screen.getByLabelText("Enter your Postcode:");
+    const submitButtonEl = screen.getByRole("submit-button");
+
+    await user.type(postCodeInputEl, "W4 4");
+    await user.click(submitButtonEl);
+
+    const errorMessage = screen.getByText("Your Postcode must be between 5 and 8 characters.");
+    expect(errorMessage).toBeDefined();
+  });
+
+  test("Displays error if more than one space in postcode form", async () => {
+    render(<BrowserRouter><HomePage /></BrowserRouter>);
+
+    const user = userEvent.setup();
+    const postCodeInputEl = screen.getByLabelText("Enter your Postcode:");
+    const submitButtonEl = screen.getByRole("submit-button");
+
+    await user.type(postCodeInputEl, "W4  4");
+    await user.click(submitButtonEl);
+
+    const errorMessage = screen.getByText("Your Postcode must include a single space");
+    expect(errorMessage).toBeDefined();
+  });
+
 });
