@@ -67,3 +67,4 @@ describe("Signup Page", () => {
     expect(navigateMock).toHaveBeenCalledWith("/signup");
   });
 });
+
