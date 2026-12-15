@@ -106,4 +106,25 @@ describe("Home Page", () => {
     expect(errorMessage).toBeDefined();
   });
 
+  test("Displays error for incorrect postcode and then removes them upon valid postcode", async () => {
+    render(<BrowserRouter><HomePage /></BrowserRouter>);
+
+    const user = userEvent.setup();
+    
+    const postCodeInputEl = screen.getByLabelText("Enter your Postcode:");
+    const submitButtonEl = screen.getByRole("submit-button");
+
+    await user.type(postCodeInputEl, "W4  4");
+    await user.click(submitButtonEl);
+
+    const errorEl = screen.getByTestId("error-message");
+    expect(errorEl).toBeDefined();
+
+    await user.clear(postCodeInputEl);
+    await user.type(postCodeInputEl, "CR2 6XH");
+    await user.click(submitButtonEl);
+
+    expect(screen.queryByTestId("error-message")).toBeNull();
+  });
+
 });
