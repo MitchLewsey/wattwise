@@ -4,8 +4,10 @@ This module contains functions to generate and verify JWT tokens for authenticat
 """
 
 import os
-from datetime import UTC, datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from functools import wraps
+
+import jwt
 
 import jwt
 from django.http import JsonResponse
@@ -62,22 +64,18 @@ def token_required(view_func):
         if auth_header.startswith("Bearer "):
             token = auth_header[7:]  # Remove "Bearer " prefix
         else:
-            return JsonResponse({"message": "auth error"}, status=401)
+            return JsonResponse({'message': 'auth error'}, status=401)
+        
+        # Verify token and get user_id
+        user_id = verify_token(token)
 
-        try:
-            # Verify token and get user_id
-            user_id = verify_token(token)
-
-            if not user_id:
-                return JsonResponse({"message": "auth error"}, status=401)
-
-            # Add user_id to request object (equivalent to req.user_id in Express)
-            request.user_id = user_id
-
-            # Call the original view function
-            return view_func(request, *args, **kwargs)
-
-        except Exception:
-            return JsonResponse({"message": "auth error"}, status=401)
-
+        if not user_id:
+            return JsonResponse({'message': 'auth error'}, status=401)
+        
+        # Add user_id to request object (equivalent to req.user_id in Express)
+        request.user_id = user_id
+        
+        # Call the original view function
+        return view_func(request, *args, **kwargs)
+    
     return wrapper
