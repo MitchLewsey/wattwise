@@ -1,0 +1,72 @@
+.open-nav-btn {
+    background-color: white;
+    border: none;
+    font-size: 2em;
+    margin-left: 2%;
+}
+
+.close-nav-btn{
+    position: absolute;
+    top: 0;
+    right: 25px;
+    font-size: 2em;
+    margin-left: 50px;
+    margin-top: 20px;
+    color: white;
+    background-color: #222;
+    border: none;
+}
+
+.nav-collapsed {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 50;
+}
+
+.nav-expanded {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 250px;
+    background-color: #222;
+    color: white;
+    padding: 1rem;
+    z-index: 100;
+
+    
+    /* Smooth sliding animation */
+    transition: transform 0.5s ease-in-out, visibility 0.5s ease-in-out;
+}
+
+.nav-expanded.open {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+.nav-expanded.closed {
+    transform: translateX(-100%);
+    visibility: hidden; /* Prevents keyboard focus/clicks while hidden */
+}
+
+.link-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.link {
+    padding: 5%;
+    border-bottom: solid 1px grey;
+}
+
+.link a{
+    color: aliceblue;
+}
+
+.nav-header {
+    text-align: left;
+    padding: 5px;
+    font-size: 2em;
+    padding: 5px;
+}
