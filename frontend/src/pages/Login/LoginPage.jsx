@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { login } from "../../services/authentication";
+import NavBar from "../../components/Navbar";
 
 export function LoginPage() {
   const [email, setEmail] = useState("");
@@ -30,6 +31,7 @@ export function LoginPage() {
 
   return (
     <>
+      <NavBar/>
       <h2>Login</h2>
       <form onSubmit={handleSubmit}>
         <label htmlFor="email">Email:</label>
