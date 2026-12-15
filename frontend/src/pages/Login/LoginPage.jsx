@@ -14,7 +14,8 @@ export function LoginPage() {
     try {
       const token = await login(email, password);
       localStorage.setItem("token", token);
-      navigate("/login"); // ----<<<< CHANGE THIS
+      // TODO -  Udate to where we want logged in users to go. 
+      navigate("/"); 
     } catch (err) {
       console.error(err);
       navigate("/login");
