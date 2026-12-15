@@ -83,8 +83,8 @@ WSGI_APPLICATION = 'backend.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'acebook_django',  # <- make sure this matches your db
-        'USER': 'YOUR_DB_USERNAME',
+        'NAME': 'wattwise_django',  # <- make sure this matches your db
+        'USER': 'arifarman',
         'PASSWORD': '',
         'HOST': 'localhost',
         'PORT': '5432',
