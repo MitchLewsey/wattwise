@@ -14,11 +14,18 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-
 from django.contrib import admin
 from django.urls import include, path
+from api.views.carbon_views import (
+    postcode_carbon_view,
+    postcode_forecast_view,
+    all_regions_carbon_view,
+)
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("api/carbon/regions/", all_regions_carbon_view, name="carbon-regions"),
+    path("api/carbon/<str:postcode>/", postcode_carbon_view, name="carbon-postcode"),
+    path("api/carbon/<str:postcode>/forecast/", postcode_forecast_view, name="carbon-forecast"),
     path("api/", include("api.urls")),
 ]
