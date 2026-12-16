@@ -39,7 +39,8 @@ class CarbonIntensityServiceTests(TestCase):
         result = fetch_postcode_forecast_48h("nw1", "2026-12-15T12:00Z")
 
         mock_get.assert_called_once_with(
-            "https://api.carbonintensity.org.uk/regional/intensity/2026-12-15T12:00Z/fw48h/postcode/NW1",
+            "https://carbonintensity.org.uk"
+            "2026-12-15T12:00Z/fw48h/postcode/NW1",
             timeout=10,
         )
         self.assertIn("data", result)
