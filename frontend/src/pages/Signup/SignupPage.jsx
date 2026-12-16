@@ -1,7 +1,5 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import NavBar from "../../components/Navbar";
-import NavBar from "../../components/Navbar";
 import { signup } from "../../services/authentication";
 
 export function SignupPage() {

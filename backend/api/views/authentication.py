@@ -37,7 +37,8 @@ def create_token(request):
 
 # Example of how to use the token_required decorator - not critical for now
 @csrf_exempt
-@token_required # Adding this decorator to the endpoint will require the user to be authenticated to access the endpoint
+# Adding this decorator to the endpoint requires the user to be authenticated to access the endpoint
+@token_required
 def protected_endpoint(request):
     """
     Example protected endpoint that requires authentication

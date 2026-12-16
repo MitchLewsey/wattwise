@@ -1,5 +1,8 @@
-from api.lib.token import generate_token, verify_token
-import time
+from datetime import datetime, timedelta, timezone
+
+import jwt
+
+from api.lib.token import SECRET_KEY, generate_token, verify_token
 
 def test_generate_token():
     token = generate_token(1)
@@ -20,10 +23,6 @@ def test_verify_token_invalid():
 
 def test_token_expiration():
     """Test token expiration behavior"""
-    import jwt
-    from datetime import datetime, timedelta, timezone
-    from api.lib.token import SECRET_KEY
-    
     # Test expired token
     now = datetime.now(timezone.utc)
     expired_payload = {
