@@ -66,7 +66,6 @@ export function HomePage() {
           </form>
         </div>
       </div>
-    </div>
     </>
   );
 }
