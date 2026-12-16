@@ -86,7 +86,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': 'wattwise_django',  # <- make sure this matches your db
         'USER': os.getenv("USER", "default.user"),
-        'PASSWORD': '' ,
+        'PASSWORD': '',
         'HOST': 'localhost',
         'PORT': '5432',
     }

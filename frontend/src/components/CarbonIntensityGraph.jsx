@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import CustomTooltip from "./CustomTooltip";
 import {
     ResponsiveContainer, // A component used to create a respon. chart that adapts to different screen sizes
     LineChart,
@@ -8,21 +9,14 @@ import {
     Tooltip,
 } from "recharts";
  
-//without using API , i want to see how the chart looks so we use fakedata here
-const fakeData = [ 
-    { time: "14:00", intensity: 75 },
-    { time: "16:00", intensity: 100 },
-    { time: "18:00", intensity: 185 },
-    { time: "20:00", intensity: 260 },
-    { time: "22:00", intensity: 195 },
-    { time: "00:00", intensity: 140 },
-];
 
 
 
 export default function LineGraph({postcode = "N1 4SL"}) {
     const [graphData , setgraphdata] = useState([]) // empty to store the data we extract from API
     const [error, setError] = useState("");
+    const [regionName, SetRegionName] = useState("");
+
 
     useEffect(() => {
         async function loadCarbonData() {
@@ -30,7 +24,7 @@ export default function LineGraph({postcode = "N1 4SL"}) {
                const outwardCode = postcode.trim().split(" ")[0].toUpperCase(); // the postcode is in capital letter in api data 
                const ISOnow = new Date().toISOString();
 
-               const response = await fetch(`https://api.carbonintensity.org.uk/regional/intensity/${ISOnow}/fw24h/postcode/${outwardCode}`);
+               const response = await fetch(`https://api.carbonintensity.org.uk/regional/intensity/${ISOnow}/fw48h/postcode/${outwardCode}`);
                 
                if (!response.ok) {
                 throw new Error(`Could not find data for postcode "${outwardCode}"`);    
@@ -59,8 +53,12 @@ export default function LineGraph({postcode = "N1 4SL"}) {
                 console.log(DateString);
                 // changing the hour and min to 2 digits each . e.g 17:00 
                 console.log(timeString); // need this for x-axis
+                const today = new Date();
+                const isToday = fromDate.getDate() === today.getDate(); 
+                const dayLabel = isToday ? "Today" : "Tomorrow"; //label for tooltip to say today or tomorrow
                 return{
                     time: timeString,
+                    tooltipLabel: `${dayLabel}, ${timeString} | forecast`,
                     index: interval.intensity.index,
                     generationmix: interval.generationmix,
                     date: DateString,
@@ -77,16 +75,30 @@ export default function LineGraph({postcode = "N1 4SL"}) {
         }
     loadCarbonData()
     }
-     , [postcode]);
+     , [postcode]); // dependency array
     return (
         // parent div HAS to have a set height otherwise chart won't show
-        <div style={{ width: "100%", height: "300px", background: "#00072D", padding: "20px" }}>
-            <ResponsiveContainer width="100%" height="100%" >
-                <LineChart data={fakeData} >
-                    <XAxis dataKey="time" stroke= "#d2d2d2" />
+        <div style={{ width: "100%", height: "500px", background: "#00072D", padding: "20px" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "18px", marginBottom: "16px" }}>
+                {[
+                    {label:'very low', color: '#1FB5A0' },
+                    {label:'low', color: '#9BD35A' },
+                    {label:'moderate', color: '#F5C842' },
+                    {label:'high', color: '#F28C38' },
+                    {label:'very high', color: '#B0306F' },
+                ].map((item) => (
+                    <div key={item.label} style={{ color: "white", display: "flex", alignItems: "center", gap: "6px" }}>
+                        <span style={{ width: 10, height: 10, borderRadius: 2, backgroundColor: item.color , display: "inline-block", marginLeft: "11px" }} />
+                        <span>{item.label}</span>
+                    </div>
+                ) )}
+            </div>
+            <ResponsiveContainer width="100%" height="90%" >
+                <LineChart data={graphData} >
+                    <XAxis dataKey="time" stroke= "#d2d2d2" interval={6}  />
                     <YAxis stroke= "#d2d2d2"  />
                     <Tooltip />
-                    <Line type="monotone" dataKey="intensity" stroke="#084cea" strokeWidth={3} /> 
+                    <Line type="monotone" dataKey="intensity" stroke="#084cea" strokeWidth={3} dot={false} /> 
                 </LineChart>
             </ResponsiveContainer >
         </div>

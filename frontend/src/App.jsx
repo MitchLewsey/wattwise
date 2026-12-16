@@ -8,18 +8,18 @@ import CarbonIntensityGraph from "./components/CarbonIntensityGraph";
 
 // docs: https://reactrouter.com/en/main/start/overview
 const router = createBrowserRouter([
-  {
-    path: "/",
-    element: <HomePage />,
-  },
-  {
-    path: "/login",
-    element: <LoginPage />,
-  },
-  {
-    path: "/signup",
-    element: <SignupPage />,
-  },
+	{
+		path: "/",
+		element: <HomePage />,
+	},
+	{
+		path: "/login",
+		element: <LoginPage />,
+	},
+	{
+		path: "/signup",
+		element: <SignupPage />,
+	},
 ]);
 
 function App() {
