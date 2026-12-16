@@ -43,7 +43,9 @@ def test_create_user_hashes_password():
     email = "test@test.com"
     raw_password = "Testpassword"
 
-    user = get_user_model().objects.create_user(email=email, password=raw_password)
+    user = get_user_model().objects.create_user(
+        email=email, password=raw_password, first_name="A", last_name="B"
+    )
 
     assert user.password != raw_password
     assert user.check_password(raw_password) is True
@@ -55,3 +57,18 @@ def test_create_user_without_email_raises_value_error():
         User.objects.create_user(
             email="", password="test", first_name="A", last_name="B"
         )
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("field", ["first_name", "last_name"])
+def test_create_user_without_name_raises_value_error(field):
+    data = {
+        "email": "test@test.com",
+        "password": "Testpassword",
+        "first_name": "A",
+        "last_name": "B",
+    }
+    data[field] = ""
+
+    with pytest.raises(ValueError):
+        User.objects.create_user(**data)
