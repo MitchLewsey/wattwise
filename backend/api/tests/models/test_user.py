@@ -59,7 +59,11 @@ def test_create_user_hashes_password():
 def test_create_user_without_email_raises_value_error():
     with pytest.raises(ValueError):
         User.objects.create_user(
-            email="", password="test", first_name="A", last_name="B"
+            email="",
+            password="test",
+            first_name="A",
+            last_name="B",
+            default_postcode="SE22 2BB",
         )
 
 
