@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 
 import "./HomePage.css";
-import NavBar from "../../components/Navbar";
 
 export function HomePage() {
 
@@ -46,7 +45,6 @@ export function HomePage() {
 
   return (
     <>
-      <NavBar/>
       <h1>WattWise</h1>
       <Link to="/signup">Sign Up</Link>
       <Link to="/login">Log In</Link>
