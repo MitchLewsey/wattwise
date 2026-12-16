@@ -11,8 +11,11 @@ class UserManager(BaseUserManager):
         if not email:
             raise ValueError("User must have an email")
 
-        if not extra_fields.get("first_name") or not extra_fields.get("last_name"):
-            raise ValueError("User must have a first and last name")
+        required_fields = ("first_name", "last_name", "default_postcode")
+
+        for field in required_fields:
+            if not extra_fields.get(field):
+                raise ValueError(f"User must have {field}")
 
         user = self.model(email=self.normalize_email(email), **extra_fields)
 
@@ -32,11 +35,12 @@ class User(AbstractUser):
     first_name = models.CharField("first name", max_length=150)
     last_name = models.CharField("last name", max_length=150)
     email = models.EmailField(unique=True)
+    default_postcode = models.CharField("default postcode", max_length=10)
 
     objects = UserManager()
 
     USERNAME_FIELD = "email"
-    REQUIRED_FIELDS = ["first_name", "last_name"]
+    REQUIRED_FIELDS = ["first_name", "last_name", "default_postcode"]
 
     def __str__(self):
         return self.email

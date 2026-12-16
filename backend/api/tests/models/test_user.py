@@ -44,7 +44,11 @@ def test_create_user_hashes_password():
     raw_password = "Testpassword"
 
     user = get_user_model().objects.create_user(
-        email=email, password=raw_password, first_name="A", last_name="B"
+        email=email,
+        password=raw_password,
+        first_name="A",
+        last_name="B",
+        default_postcode="SE22 2BB",
     )
 
     assert user.password != raw_password
@@ -60,15 +64,29 @@ def test_create_user_without_email_raises_value_error():
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize("field", ["first_name", "last_name"])
-def test_create_user_without_name_raises_value_error(field):
+@pytest.mark.parametrize("field", ["first_name", "last_name", "default_postcode"])
+def test_create_user_without_required_field_raises_value_error(field):
     data = {
         "email": "test@test.com",
         "password": "Testpassword",
         "first_name": "A",
         "last_name": "B",
+        "default_postcode": "SE22 2BB",
     }
     data[field] = ""
 
     with pytest.raises(ValueError):
         User.objects.create_user(**data)
+
+
+@pytest.mark.django_db
+def test_create_user_with_default_postcode():
+    user = User.objects.create_user(
+        email="test@test.com",
+        password="test",
+        first_name="Test",
+        last_name="Test2",
+        default_postcode="SE22 2BB",
+    )
+
+    assert user.default_postcode == "SE22 2BB"
