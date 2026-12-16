@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import Navbar from "../../src/components/Navbar";
 import { BrowserRouter } from "react-router-dom";
-import { vitest, vi, expect} from "vitest";
+import { vi, expect } from "vitest";
 import userEvent from "@testing-library/user-event";
 
 vi.mock("react-router-dom", async() => {

@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { login } from "../../services/authentication";
-import NavBar from "../../components/Navbar";
 
 export function LoginPage() {
   const [email, setEmail] = useState("");
