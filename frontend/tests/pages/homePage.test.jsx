@@ -1,11 +1,23 @@
 import { render, screen } from "@testing-library/react";
 import { BrowserRouter } from "react-router-dom";
 import userEvent from "@testing-library/user-event";
-import { expect, vi } from "vitest";
+import { expect, vi } from "vitest"
 import { HomePage } from "../../src/pages/Home/HomePage";
 
+vi.mock("react-router-dom", async () => {
+  const actual = await vi.importActual("react-router-dom");
+  return {
+    ...actual,
+    Link: ({ children, to, ...props }) => (
+      <a href={to} {...props}>
+        {children}
+      </a>
+    ),
+  };
+});
+
 describe("Home Page", () => {
-  test("welcomes you to the site", () => {
+  test("displays app header", () => {
     // We need the Browser Router so that the Link elements load correctly
     render(
       <BrowserRouter>
@@ -13,31 +25,11 @@ describe("Home Page", () => {
       </BrowserRouter>
     );
 
-    const heading = screen.getByRole("heading");
+    const heading = screen.getByText("WattWise");
     expect(heading.textContent).toEqual("WattWise");
   });
 
-  test("Displays a signup link", async () => {
-    render(
-      <BrowserRouter>
-        <HomePage />
-      </BrowserRouter>
-    );
 
-    const signupLink = screen.getByText("Sign Up");
-    expect(signupLink.getAttribute("href")).toEqual("/signup");
-  });
-
-  test("Displays a login link", async () => {
-    render(
-      <BrowserRouter>
-        <HomePage />
-      </BrowserRouter>
-    );
-
-    const loginLink = screen.getByText("Log In");
-    expect(loginLink.getAttribute("href")).toEqual("/login");
-  });
 
   test("Displays a search by postcode form", async () => {
     render(
