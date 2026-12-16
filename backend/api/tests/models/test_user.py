@@ -1,6 +1,6 @@
 import pytest
 from api.models.user import User
-from django.contrib.auth import get_user_model
+from django.contrib.auth import authenticate, get_user_model
 from django.db import IntegrityError
 
 
@@ -125,3 +125,33 @@ def test_create_superuser_with_non_true_flag_raises_value_error(field, value):
 
     with pytest.raises(ValueError):
         User.objects.create_superuser(**data)
+
+
+@pytest.mark.django_db
+def test_authenticate_with_valid_credentials_returns_user():
+    user = User.objects.create_user(
+        email="test@test.com",
+        password="test",
+        first_name="Test",
+        last_name="Test2",
+        default_postcode="SE22 2BB",
+    )
+
+    result = authenticate(email="test@test.com", password="test")
+
+    assert result == user
+
+
+@pytest.mark.django_db
+def test_authenticate_with_wrong_password_returns_none():
+    User.objects.create_user(
+        email="test@test.com",
+        password="test",
+        first_name="Test",
+        last_name="Test2",
+        default_postcode="SE22 2BB",
+    )
+
+    result = authenticate(email="test@test.com", password="wrong")
+
+    assert result is None
