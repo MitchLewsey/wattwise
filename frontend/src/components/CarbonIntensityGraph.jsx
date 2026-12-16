@@ -97,7 +97,7 @@ export default function LineGraph({postcode = "N1 4SL"}) {
                 <LineChart data={graphData} >
                     <XAxis dataKey="time" stroke= "#d2d2d2" interval={6}  />
                     <YAxis stroke= "#d2d2d2"  />
-                    <Tooltip />
+                    <Tooltip content={<CustomTooltip />}  />
                     <Line type="monotone" dataKey="intensity" stroke="#084cea" strokeWidth={3} dot={false} /> 
                 </LineChart>
             </ResponsiveContainer >

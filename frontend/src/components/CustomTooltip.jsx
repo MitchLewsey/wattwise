@@ -28,13 +28,44 @@ export default function CustomTooltip({active, payload}) {
     const band = band_styles[data.index?.toLowerCase()] // we're trying to look through the payload and if matches returns the band style object
     // {time: "18:00", fullLabel: "Today, 18:00 · forecast", intensity: 112, index: "moderate",  generationmix: [...]}
 
-    const Sortedmix = [...data.generationmix].sort((a,b) => b.perc , a.perc);
+    const Sortedmix = [...data.generationmix].sort((a,b) => b.perc - a.perc);
+    console.log(Sortedmix);
     const Highestfour = Sortedmix.slice(0, 4);
 
-    students.sort((a,b) => b.grade - a.grade)
 
     return (
-        <div>
+        <div style = {{textAlign: "left", Width: "250px" , padding: "50px"}}>
+            <div style={{ fontSize: "13px", color: "#a3a3a3"}} >
+                {data.tooltipLabel}
+            </div>
+
+            <div className="tooltip-intensity-row" style={{color: "white"}}>
+                <span className="tooltip=intensity-value">{data.intensity}</span>
+                <span className="tooltip=intensity-uni">gCO₂/kWh</span>
+            </div>
+
+            <div className="tooltip-index-row" style = {{ backgroundColor: band.color, color: band.text, borderRadius: 2, textAlign: "center", width: "100px"}}>
+                {band.label}
+            </div>
+
+            <div className = "tooltip-mix-bar" style = {{display: "flex", height: "10px", borderRadius: "4px" ,overflow: "hidden", gap: "2px", marginTop: "12px"}}>
+                {Sortedmix.map((fuel) => (
+                    <div key={fuel.fuel} style={{ width: `${fuel.perc}%`, backgroundColor: fuel_colours[fuel.fuel.toLowerCase()] }}
+                    />
+                ))}
+            </div>
+
+            <div className="tooltip-mix-breakdown" style={{marginTop: "10px"}}>
+                {Highestfour.map((fuel) => (
+                   <div key={fuel.fuel} style={{color: "#a3a3a3", display: "flex", gap: "6px", alignItems:"column" }}>
+                    <span style={{width: 10, height: 10, borderRadius: 2, backgroundColor: fuel_colours[fuel.fuel.toLowerCase()]}}/>
+                    <span>{fuel.fuel}</span>
+                    <span>{fuel.perc}</span>
+                   </div>
+                ))}
+
+            </div>
             
         </div>
     )
+}
