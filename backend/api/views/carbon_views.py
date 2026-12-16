@@ -24,7 +24,7 @@ def postcode_carbon_view(request, postcode):
 
 # Try and call the postcode_forecast_view to return forecast data
 def postcode_forecast_view(request, postcode):
-    iso_from = request.GET.get("from") or timezone.now().strftime("%dT%H:%MZ-%m-%Y")
+    iso_from = request.GET.get("from") or timezone.now().strftime("%Y-%m-%dT%H:%MZ")
     try:
         data = fetch_postcode_forecast_48h(postcode, iso_from)
         return JsonResponse(data, safe=False)
