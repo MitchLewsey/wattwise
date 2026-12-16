@@ -1,17 +1,35 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { vi } from "vitest";
-
-import { useNavigate } from "react-router-dom";
+import { useNavigate, BrowserRouter } from "react-router-dom";
 import { signup } from "../../src/services/authentication";
-
 import { SignupPage } from "../../src/pages/Signup/SignupPage";
 
+vi.mock("react-router-dom", async () => {
+  const actual = await vi.importActual("react-router-dom");
+  return {
+    ...actual,
+    Link: ({ children, to, ...props }) => (
+      <a href={to} {...props}>
+        {children}
+      </a>
+    ),
+  };
+});
+
 // Mocking React Router's useNavigate function
-vi.mock("react-router-dom", () => {
+vi.mock("react-router-dom", async() => {
+  const actual = await vi.importActual("react-router-dom");
   const navigateMock = vi.fn();
   const useNavigateMock = () => navigateMock; // Create a mock function for useNavigate
-  return { useNavigate: useNavigateMock };
+  return {
+  ...actual,
+    Link: ({ children, to, ...props }) => (
+      <a href={to} {...props}>
+        {children}
+      </a>
+    ),
+    useNavigate: useNavigateMock };
 });
 
 // Mocking the signup service
@@ -39,7 +57,7 @@ describe("Signup Page", () => {
   });
 
   test("allows a user to signup", async () => {
-    render(<SignupPage />);
+    render(<BrowserRouter><SignupPage /></BrowserRouter>);
 
     await completeSignupForm();
 
@@ -47,7 +65,7 @@ describe("Signup Page", () => {
   });
 
   test("navigates to /login on successful signup", async () => {
-    render(<SignupPage />);
+    render(<BrowserRouter><SignupPage /></BrowserRouter>);
 
     const navigateMock = useNavigate();
 
@@ -57,7 +75,7 @@ describe("Signup Page", () => {
   });
 
   test("navigates to /signup on unsuccessful signup", async () => {
-    render(<SignupPage />);
+    render(<BrowserRouter><SignupPage /></BrowserRouter>);
 
     signup.mockRejectedValue(new Error("Error signing up"));
     const navigateMock = useNavigate();
@@ -67,3 +85,4 @@ describe("Signup Page", () => {
     expect(navigateMock).toHaveBeenCalledWith("/signup");
   });
 });
+
