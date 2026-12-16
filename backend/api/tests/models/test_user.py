@@ -104,3 +104,24 @@ def test_create_superuser_sets_flags():
 
     assert super_user.is_staff is True
     assert super_user.is_superuser is True
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("field", ["is_staff", "is_superuser"])
+# What we set it to. False is the obvious bad value. "no" is a non-empty
+# string, so Python treats it as truthy, and `not "no"` would let it through
+@pytest.mark.parametrize("value", [False, "no"])
+def test_create_superuser_with_non_true_flag_raises_value_error(field, value):
+    data = {
+        "email": "test@test.com",
+        "password": "Testpassword",
+        "first_name": "A",
+        "last_name": "B",
+        "default_postcode": "SE22 2BB",
+    }
+
+    # pytest fills in field and value, e.g. data["is_staff"] = "no"
+    data[field] = value
+
+    with pytest.raises(ValueError):
+        User.objects.create_superuser(**data)
