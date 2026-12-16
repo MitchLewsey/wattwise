@@ -29,6 +29,12 @@ class UserManager(BaseUserManager):
         extra_fields.setdefault("is_staff", True)
         extra_fields.setdefault("is_superuser", True)
 
+        true_flags = ("is_staff", "is_superuser")
+
+        for flag in true_flags:
+            if extra_fields.get(flag) is not True:
+                raise ValueError(f"{flag} must be True")
+
         return self.create_user(email=email, password=password, **extra_fields)
 
 
