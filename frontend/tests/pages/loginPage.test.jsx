@@ -1,17 +1,22 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { vi } from "vitest";
-
-import { useNavigate } from "react-router-dom";
+import { BrowserRouter, useNavigate } from "react-router-dom";
 import { login } from "../../src/services/authentication";
-
 import { LoginPage } from "../../src/pages/Login/LoginPage";
 
-// Mocking React Router's useNavigate function
-vi.mock("react-router-dom", () => {
+vi.mock("react-router-dom", async() => {
+  const actual = await vi.importActual("react-router-dom");
   const navigateMock = vi.fn();
   const useNavigateMock = () => navigateMock; // Create a mock function for useNavigate
-  return { useNavigate: useNavigateMock };
+  return {
+  ...actual,
+    Link: ({ children, to, ...props }) => (
+      <a href={to} {...props}>
+        {children}
+      </a>
+    ),
+    useNavigate: useNavigateMock };
 });
 
 // Mocking the login service
@@ -39,26 +44,26 @@ describe("Login Page", () => {
   });
 
   test("allows a user to login", async () => {
-    render(<LoginPage />);
+    render(<BrowserRouter><LoginPage /></BrowserRouter>);
 
     await completeLoginForm();
 
     expect(login).toHaveBeenCalledWith("test@email.com", "1234");
   });
 
-  test("navigates to / on successful login", async () => {
-    render(<LoginPage />);
+  test("navigates to /posts on successful login", async () => {
+    render(<BrowserRouter><LoginPage /></BrowserRouter>)
 
     login.mockResolvedValue("secrettoken123");
     const navigateMock = useNavigate();
 
     await completeLoginForm();
 
-    expect(navigateMock).toHaveBeenCalledWith("/login");
+    expect(navigateMock).toHaveBeenCalledWith("/");
   });
 
   test("navigates to /login on unsuccessful login", async () => {
-    render(<LoginPage />);
+    render(<BrowserRouter><LoginPage /></BrowserRouter>);
 
     login.mockRejectedValue(new Error("Error logging in"));
     const navigateMock = useNavigate();
