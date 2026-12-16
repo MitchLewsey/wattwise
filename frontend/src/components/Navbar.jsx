@@ -10,6 +10,7 @@ function NavBar() {
     }
 
     const Links = [
+        {linkText :"Home", route:"/"},
         {linkText :"Sign Up", route:"/signup"},
         {linkText: "Log In", route:"/login"},
     ]

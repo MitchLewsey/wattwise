@@ -31,7 +31,6 @@ export function LoginPage() {
 
   return (
     <>
-      <NavBar/>
       <h2>Login</h2>
       <form onSubmit={handleSubmit}>
         <label htmlFor="email">Email:</label>
