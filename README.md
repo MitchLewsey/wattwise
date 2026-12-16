@@ -1,6 +1,6 @@
-# Acebook 
+# WattWise
 
-Django backed React application for social posting !
+Django-backed React application that shows how carbon-intensive the UK electricity grid is in your area, using the [Carbon Intensity API](https://carbonintensity.org.uk/).
 
 ## Documentation
 
@@ -12,26 +12,16 @@ the application works.
 
 ## Setup Instructions
 
-1. **Use this template**
+Run each command block from the repo root (the `wattwise` folder) unless it says otherwise.
 
-   One person in your team should click on "Use this template" to create a copy of the codebase in their GitHub account.
+1. **Clone the repository**
 
-3. **Add collaborators**
-
-   Then, they should add all the other team members as collaborators on their repo.
-
-5. **Clone the repository**
-
-   Everyone in the team should now clone the repo to their machine.
-
-   > NOTE: the code below is just an example – you'll need to edit it a little by changing `<githubuser>` to the username of whoever "owns" the copied template.
-   
    ```bash
-   git clone https://github.com/<githubuser>/acebook_django_react
-   cd acebook_django
+   git clone https://github.com/MitchLewsey/wattwise.git
+   cd wattwise
    ```
 
-7. **Set up the Django Backend**
+2. **Set up the Django Backend**
 
    **Create and activate virtual environment:**
    ```bash
@@ -46,26 +36,19 @@ the application works.
 
    **Set up PostgreSQL database:**
    ```bash
-   createdb acebook_django
+   createdb wattwise_django
    ```
 
-   **Configure database settings:**
-   - Open `backend/backend/settings.py`
-   - Find the `DATABASES` section
-   - Update the `USER` field to match your PostgreSQL username:
-      - (Run `psql` to see your username - normally just your machine user like `willoconnell`)
-   ```python
-   DATABASES = {
-       'default': {
-           'ENGINE': 'django.db.backends.postgresql',
-           'NAME': 'acebook_django',
-           'USER': 'your_postgres_username',  # ← Change this!
-           'PASSWORD': '',
-           'HOST': 'localhost',
-           'PORT': '5432',
-       }
-   }
+   **Configure the backend environment:**
+   - Create a file `backend/.env` with:
    ```
+   JWT_SECRET_KEY="your-team-name-key"
+   DEBUG=True
+   POSTGRES_USER=your_postgres_username
+   ```
+   - Replace `your_postgres_username` with your PostgreSQL username. This is normally your machine username (run `whoami`, e.g. `willoconnell`). If unsure, `psql -d postgres -c '\du'` lists the users that exist.
+   - You don't need to edit `backend/backend/settings.py`: it reads the database connection from `backend/.env`. If you skip `POSTGRES_USER`, Django tries a user called `default.user` and fails with `FATAL: role "default.user" does not exist`.
+   - Optional, only if your setup differs from the defaults: `POSTGRES_DB` (default `wattwise_django`), `POSTGRES_PASSWORD` (default empty), `POSTGRES_HOST` (default `localhost`), `POSTGRES_PORT` (default `5432`).
 
    **Run database migrations:**
    - Django uses migrations to seed the database, so no need for seed.sql files!
@@ -75,10 +58,10 @@ the application works.
    cd backend
    # you should be in the same folder as manage.py run ls to check
    python manage.py migrate
+   cd ..
    ```
-   
 
-4. **Set up the React Frontend**
+3. **Set up the React Frontend**
 
    **Install Node.js dependencies:**
    ```bash
@@ -86,39 +69,32 @@ the application works.
    npm install
    ```
 
-   **Install an ESLint plugin for your editor**, for example
-   [ESLint for VSCode](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
-
-5. **Set up environment variables**
-
-   **Frontend** - Create a file `frontend/.env` with:
+   **Configure the frontend environment** - Create a file `frontend/.env` with:
    ```
    VITE_BACKEND_URL="http://localhost:8000/api"
    ```
 
-   **Backend** - Create a file `backend/.env` with:
-   ```
-   JWT_SECRET_KEY="your-team-name-key"
-   DEBUG=True
-   ```
+   **Install an ESLint plugin for your editor**, for example
+   [ESLint for VSCode](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
 
-6. **Start the applications**
+4. **Start the applications**
 
-   **Start the Django backend server:**
+   **Start the Django backend server** (with the virtual environment activated):
    ```bash
+   source venv/bin/activate
    cd backend
    python manage.py runserver
    ```
 
-   **Start the React frontend** (in a new terminal):
+   **Start the React frontend** (in a new terminal, from the repo root):
    ```bash
    cd frontend
    npm run dev
    ```
 
-7. **Visit the application**
+5. **Visit the application**
    - Backend API: http://localhost:8000/api
-   - Frontend: http://localhost:5174
+   - Frontend: http://localhost:5173
 
 ## Project Structure
 
@@ -130,7 +106,7 @@ This repo contains two applications:
 These two applications communicate through HTTP requests and need to be run separately.
 
 ```
-acebook_django/
+wattwise/
 ├── backend/                 # Django backend
 │   ├── api/                # Main Django app
 │   │   ├── models/         # Database models
@@ -140,13 +116,13 @@ acebook_django/
 │   ├── backend/            # Django project settings
 │   │   ├── settings.py     # Project configuration
 │   │   └── urls.py         # Main URL routing
-│   └── manage.py           # Django management script
+│   ├── manage.py           # Django management script
+│   └── requirements.txt    # Python dependencies
 ├── frontend/               # React frontend
 │   ├── src/
 │   │   ├── components/     # React components
 │   │   ├── pages/          # Page components
 │   │   └── services/       # API communication
 │   └── package.json
-└── requirements.txt        # Python dependencies
+└── docs/                   # Project documentation
 ```
-
