@@ -27,3 +27,34 @@ def create_user(request):
         return JsonResponse({'user': model_to_dict(user)}, status=201)
     except KeyError as e:
         return JsonResponse({'error': "Email and password are required"}, status=400)
+
+def get_user_by_id(request, user_id):
+    """
+    This view GETs information about a specific user from the database.
+    """
+    if request.method != 'GET':
+        return JsonResponse({'error': 'Method not allowed'}, status=405)
+    try:
+        user = User.objects.get(id = user_id)
+        return JsonResponse({"id": user_id,
+                            "email": user.email}, status = 200)
+    except User.DoesNotExist:
+        return JsonResponse({'error': 'User not found'}, status=404)
+    except Exception as e:
+        return JsonResponse({'error': str(e)}, status=400)
+
+def get_user_by_email(request, user_email):
+    """
+    This view GETs information about a specific user from the database by email lookup.
+    """
+    if request.method != 'GET':
+        return JsonResponse({'error': 'Method not allowed'}, status=405)
+    
+    try:
+        user = User.objects.get(email = user_email)
+        return JsonResponse({"id": user.id,
+                            "email": user_email}, status=200)
+    except User.DoesNotExist:
+            return JsonResponse({'error': 'User not found'}, status=404)
+    except Exception as e:
+        return JsonResponse({'error': str(e)}, status=400)

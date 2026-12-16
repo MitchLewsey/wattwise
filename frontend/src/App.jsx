@@ -5,6 +5,7 @@ import { HomePage } from "./pages/Home/HomePage";
 import { LoginPage } from "./pages/Login/LoginPage";
 import { SignupPage } from "./pages/Signup/SignupPage";
 import { MainLayout } from "./components/Layout";
+import { ProfilePage } from "./pages/Profile/ProfilePage";
 
 // docs: https://reactrouter.com/en/main/start/overview
 
@@ -26,6 +27,10 @@ const router = createBrowserRouter([
       },
     ],
   },
+	{
+		path: "/me",
+		element: <ProfilePage />,
+	},
 ]);
 
 function App() {
