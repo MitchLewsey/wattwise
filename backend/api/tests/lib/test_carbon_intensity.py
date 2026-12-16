@@ -24,7 +24,7 @@ class CarbonIntensityServiceTests(TestCase):
         result = fetch_postcode_intensity(" se1 ")
 
         mock_get.assert_called_once_with(
-            "https://api.carbonintensity.org.uk",
+            "https://api.carbonintensity.org.uk/regional/postcode/SE1",
             timeout=10,
         )
         self.assertEqual(result["data"][0]["shortname"], "London")
@@ -39,7 +39,7 @@ class CarbonIntensityServiceTests(TestCase):
         result = fetch_postcode_forecast_48h("nw1", "2026-12-15T12:00Z")
 
         mock_get.assert_called_once_with(
-            "https://api.carbonintensity.org.uk",
+            "https://api.carbonintensity.org.uk/regional/intensity/2026-12-15T12:00Z/fw48h/postcode/NW1",
             timeout=10,
         )
         self.assertIn("data", result)
@@ -54,7 +54,7 @@ class CarbonIntensityServiceTests(TestCase):
         result = fetch_all_regions()
 
         mock_get.assert_called_once_with(
-            "https://api.carbonintensity.org.uk",
+            "https://api.carbonintensity.org.uk/regional",
             timeout=10,
         )
         self.assertIn("data", result)
