@@ -44,7 +44,7 @@ export function HomePage() {
   }
 
   return (
-    <div className="home">
+    <>
       <h1>WattWise</h1>
       <Link to="/signup">Sign Up</Link>
       <Link to="/login">Log In</Link>
@@ -66,6 +66,6 @@ export function HomePage() {
           </form>
         </div>
       </div>
-    </div>
+    </>
   );
 }
