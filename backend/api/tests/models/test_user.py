@@ -90,3 +90,17 @@ def test_create_user_with_default_postcode():
     )
 
     assert user.default_postcode == "SE22 2BB"
+
+
+@pytest.mark.django_db
+def test_create_superuser_sets_flags():
+    super_user = User.objects.create_superuser(
+        email="test@test.com",
+        password="test",
+        first_name="Test",
+        last_name="Test2",
+        default_postcode="SE22 2BB",
+    )
+
+    assert super_user.is_staff is True
+    assert super_user.is_superuser is True
