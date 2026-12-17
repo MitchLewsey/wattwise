@@ -19,6 +19,22 @@ vi.mock("react-router-dom", async() => {
     useNavigate: useNavigateMock };
 });
 
+const localStorageMock = (() => {
+  let store = {};
+  return {
+    getItem: vi.fn((key) => store[key] ?? null),
+    setItem: vi.fn((key, value) => {
+      store[key] = value;
+    }),
+    clear: vi.fn(() => {
+      store = {};
+    }),
+  };
+})();
+
+vi.stubGlobal("localStorage", localStorageMock);
+
+
 // Mocking the login service
 vi.mock("../../src/services/authentication", () => {
   const loginMock = vi.fn();
@@ -40,7 +56,8 @@ async function completeLoginForm() {
 
 describe("Login Page", () => {
   beforeEach(() => {
-    vi.resetAllMocks();
+    vi.clearAllMocks();
+    localStorageMock.clear();
   });
 
   test("allows a user to login", async () => {
@@ -51,7 +68,8 @@ describe("Login Page", () => {
     expect(login).toHaveBeenCalledWith("test@email.com", "1234");
   });
 
-  test("navigates to /posts on successful login", async () => {
+  test("navigates to /carbon/<postcode> on successful login", async () => {
+    localStorage.setItem("pendingPostcode", "EC1A 5QT");
     render(<BrowserRouter><LoginPage /></BrowserRouter>)
 
     login.mockResolvedValue("secrettoken123");
@@ -59,7 +77,7 @@ describe("Login Page", () => {
 
     await completeLoginForm();
 
-    expect(navigateMock).toHaveBeenCalledWith("/");
+    expect(navigateMock).toHaveBeenCalledWith("/carbon/EC1A%205QT");
   });
 
   test("navigates to /login on unsuccessful login", async () => {

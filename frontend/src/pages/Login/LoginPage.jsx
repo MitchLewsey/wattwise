@@ -13,8 +13,12 @@ export function LoginPage() {
     try {
       const token = await login(email, password);
       localStorage.setItem("token", token);
-      // TODO -  Udate to where we want logged in users to go. 
-      navigate("/"); 
+      const savedPostcode = localStorage.getItem("pendingPostcode");
+      if (savedPostcode) {
+        navigate(`/carbon/${encodeURIComponent(savedPostcode)}`);
+      } else {
+        navigate("/"); // Fallback if they logged in directly without entering a postcode first
+      }
     } catch (err) {
       console.error(err);
       navigate("/login");

@@ -1,4 +1,4 @@
-import React from "react";
+import "./CarbonGraph.css";
 
 const band_styles = {
     "very low": { label: "Very Low", color:"#1FB5A0", text: "#052e16"},
@@ -34,14 +34,14 @@ export default function CustomTooltip({active, payload}) {
 
 
     return (
-        <div style = {{textAlign: "left", Width: "250px" , padding: "50px"}}>
-            <div style={{ fontSize: "13px", color: "#a3a3a3"}} >
+        <div className="carbon-tooltip">
+            <div className="tooltip-label" >
                 {data.tooltipLabel}
             </div>
 
-            <div className="tooltip-intensity-row" style={{color: "white"}}>
+            <div className="tooltip-intensity-row" >
                 <span className="tooltip=intensity-value">{data.intensity}</span>
-                <span className="tooltip=intensity-uni">gCO₂/kWh</span>
+                <span className="tooltip=intensity-unit">gCO₂/kWh</span>
             </div>
 
             <div className="tooltip-index-row" style = {{ backgroundColor: band.color, color: band.text, borderRadius: 2, textAlign: "center", width: "100px"}}>
@@ -55,12 +55,14 @@ export default function CustomTooltip({active, payload}) {
                 ))}
             </div>
 
-            <div className="tooltip-mix-breakdown" style={{marginTop: "10px"}}>
+            <div className="tooltip-mix-breakdown">
                 {Highestfour.map((fuel) => (
-                   <div key={fuel.fuel} style={{color: "#a3a3a3", display: "flex", gap: "6px", alignItems:"column" }}>
-                    <span style={{width: 10, height: 10, borderRadius: 2, backgroundColor: fuel_colours[fuel.fuel.toLowerCase()]}}/>
-                    <span>{fuel.fuel}</span>
-                    <span>{fuel.perc}</span>
+                   <div key={fuel.fuel} className="tooltip-fuel-row">
+                    <div className="tooltip-fuel-label">
+                        <span className="tooltip-fuel-bar" style={{backgroundColor: fuel_colours[fuel.fuel.toLowerCase()]}}/>
+                        <span className="tooltip-fuel-name">{fuel.fuel}</span>
+                   </div>
+                    <span className="tooltip-fuel-perc">{fuel.perc}%</span>
                    </div>
                 ))}
 

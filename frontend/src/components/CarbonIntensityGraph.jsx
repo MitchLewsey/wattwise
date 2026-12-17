@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import CustomTooltip from "./CustomTooltip";
+import "./CarbonGraph.css";
 import {
     ResponsiveContainer, // A component used to create a respon. chart that adapts to different screen sizes
     LineChart,
@@ -12,7 +13,7 @@ import {
 
 
 
-export default function LineGraph({postcode = "N1 4SL"}) {
+export default function LineGraph({postcode = "EC1A 5QT"}) {
     const [graphData , setgraphdata] = useState([]) // empty to store the data we extract from API
     const [error, setError] = useState("");
     const [regionName, SetRegionName] = useState("");
@@ -20,6 +21,7 @@ export default function LineGraph({postcode = "N1 4SL"}) {
 
     useEffect(() => {
         async function loadCarbonData() {
+            setError("");
             try{
                const outwardCode = postcode.trim().split(" ")[0].toUpperCase(); // the postcode is in capital letter in api data 
                const ISOnow = new Date().toISOString();
@@ -31,8 +33,7 @@ export default function LineGraph({postcode = "N1 4SL"}) {
                }
 
                const data = await response.json(); // convert to JSON object
-
-
+               SetRegionName(data.data.shortname);
                const carbondata = data.data.data;
                console.log("API DATA for", outwardCode, carbondata) // want to look closer at the data.data
                // length of list is 48 objects 
@@ -70,16 +71,31 @@ export default function LineGraph({postcode = "N1 4SL"}) {
 
             }catch(err){
                 console.error("ERROR:", err);
-                setError(err.message);
+                setError(err.message || "Could not load carbon intensity data.");
             }
         }
     loadCarbonData()
     }
-     , [postcode]); // dependency array
+     ,[postcode]); // dependency array
+    
+    if (error) {
     return (
-        // parent div HAS to have a set height otherwise chart won't show
-        <div style={{ width: "100%", height: "500px", background: "#00072D", padding: "20px" }}>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "18px", marginBottom: "16px" }}>
+      <div className="carbon-graph-card carbon-error-state" role="alert">
+        <p className="carbon-error-title">Unable to load forecast</p>
+        <p className="carbon-error-message">{error}</p>
+      </div>
+    );
+  }
+    
+    return (
+        <div className="carbon-graph-card">
+            <div className="carbon-chart-header">
+                <h2 className="carbon-chart-title">{postcode.toUpperCase()}</h2>
+                <span className="carbon-chart-subtitle">
+                    {regionName ? `${regionName} · ` : ""}48-hour carbon intensity forecast
+                </span>
+            </div>
+            <div className="carbon-legend">
                 {[
                     {label:'very low', color: '#1FB5A0' },
                     {label:'low', color: '#9BD35A' },
@@ -87,8 +103,8 @@ export default function LineGraph({postcode = "N1 4SL"}) {
                     {label:'high', color: '#F28C38' },
                     {label:'very high', color: '#B0306F' },
                 ].map((item) => (
-                    <div key={item.label} style={{ color: "white", display: "flex", alignItems: "center", gap: "6px" }}>
-                        <span style={{ width: 10, height: 10, borderRadius: 2, backgroundColor: item.color , display: "inline-block", marginLeft: "11px" }} />
+                    <div key={item.label} className="carbon-legend-item">
+                        <span className="carbon-legend-swatch" style={{ backgroundColor: item.color }}/>
                         <span>{item.label}</span>
                     </div>
                 ) )}
