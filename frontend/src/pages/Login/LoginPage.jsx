@@ -13,6 +13,7 @@ export function LoginPage() {
     try {
       const token = await login(email, password);
       localStorage.setItem("token", token);
+      localStorage.setItem("email", email);
       // TODO -  Udate to where we want logged in users to go. 
       navigate("/"); 
     } catch (err) {
@@ -47,7 +48,7 @@ export function LoginPage() {
           value={password}
           onChange={handlePasswordChange}
         />
-        <input role="submit-button" id="submit" type="submit" value="Submit" />
+        <input role="submit" id="submit" type="submit" value="Submit" />
       </form>
     </>
   );
