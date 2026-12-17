@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import { lookupPostcode } from "../../services/carbonIntensityService";
+import { LocationMap } from "../../components/LocationMap";
 
 import "./HomePage.css";
 
@@ -7,6 +9,8 @@ export function HomePage() {
 
   const [postcode, setPostcode] = useState("");
   const [postcodeError, setPostcodeError] = useState([]);
+  const [location, setLocation] = useState(null); // location starts empy and setLocation
+  // updates it and redraws the page
 
   // Logic to handle and show data on Carbon intensity in relation to Postcode
   async function handleSubmit(event) {
@@ -33,6 +37,13 @@ export function HomePage() {
 
       try {
         // insert logic here for fetching data
+        const found = await lookupPostcode(postcode.trim()).catch(() => null);
+        setLocation(found)
+        if (!found) {
+          setPostcodeError((errors) =>
+            errors.length ? errors : ["Your Postcode could not be found"]
+          );
+        }
       } catch (err) {
         console.error(err);
         setPostcodeError(["Your Postcode could not be fetched at this time"])
@@ -64,6 +75,8 @@ export function HomePage() {
                 })}
             <input role="submit-button" id="submit" type="submit" value="Submit" />
           </form>
+          {/* Only show the map once there's a location*/}
+          {location && <LocationMap location={location}/>}
         </div>
       </div>
     </>

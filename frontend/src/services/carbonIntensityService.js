@@ -31,3 +31,15 @@ export async function getCoordinatesForOutercode(outerCode) {
         districts: json.result.admin_district,
     };
 }
+
+// We need to get the location coordinates from postcodes
+// postcodes.io lets us do that
+const BASE = "https://api.postcodes.io/postcodes";
+
+export async function lookupPostcode(postcode) {
+    const res = await fetch(`${BASE}/${encodeURIComponent(postcode)}`);
+    if (!res.ok) throw new Error("Postcode not found");
+    const { result } = await res.json(); // Take the data 
+    // Only return what we need
+    return { lat: result.latitude, lng: result.longitude, outcode: result.outcode };
+}

@@ -5,6 +5,7 @@ import {
     get48hForecastByPostcode,
     getAllRegionsCarbon,
     getCoordinatesForOutercode,
+    lookupPostcode,
 } from '../../src/services/carbonIntensityService';
 
 describe('carbonIntensityService', () => {
@@ -103,5 +104,26 @@ describe('carbonIntensityService', () => {
         await expect(getCoordinatesForOutercode('INVALID')).rejects.toThrow(
         'Outer postcode not found'
         );
+    });
+    it('looks up a full postcode and returns its coordinates', async () => {
+    global.fetch = vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+            result: { latitude: 51.501, longitude: -0.141, outcode: 'SW1A' },
+        }),
+    });
+
+    const result = await lookupPostcode('SW1A 1AA');
+
+    expect(global.fetch).toHaveBeenCalledWith(
+        'https://api.postcodes.io/postcodes/SW1A%201AA'
+    );
+    expect(result).toEqual({ lat: 51.501, lng: -0.141, outcode: 'SW1A' });
+});
+
+    it('throws an error when the postcode is not found', async () => {
+        global.fetch = vi.fn().mockResolvedValue({ ok: false });
+
+        await expect(lookupPostcode('ZZ1 1ZZ')).rejects.toThrow('Postcode not found');
     });
 });
