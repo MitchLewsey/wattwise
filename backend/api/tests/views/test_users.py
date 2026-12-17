@@ -56,3 +56,10 @@ def test_create_user_malformed_json():
 
     assert response.status_code == 400
     assert response.json() == {"errors": {"body": ["Request body must be valid JSON"]}}
+
+def test_create_user_wrong_method():
+    client = Client()
+
+    response = client.get("/api/users")
+
+    assert response.status_code == 405
