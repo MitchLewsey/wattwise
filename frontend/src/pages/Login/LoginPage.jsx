@@ -48,7 +48,7 @@ export function LoginPage() {
           value={password}
           onChange={handlePasswordChange}
         />
-        <input role="submit-button" id="submit" type="submit" value="Submit" />
+        <input role="submit" id="submit" type="submit" value="Submit" />
       </form>
     </>
   );

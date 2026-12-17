@@ -18,6 +18,10 @@ const router = createBrowserRouter([
         element: <HomePage />,
       },
       {
+        path: "/me",
+        element: <ProfilePage />,
+      },
+      {
         path: "/signup",
         element: <SignupPage />,
       },
@@ -27,10 +31,6 @@ const router = createBrowserRouter([
       },
     ],
   },
-	{
-		path: "/me",
-		element: <ProfilePage />,
-	},
 ]);
 
 function App() {

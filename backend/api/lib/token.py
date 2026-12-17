@@ -4,7 +4,7 @@ This module contains functions to generate and verify JWT tokens for authenticat
 """
 
 import os
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone, UTC
 from functools import wraps
 
 import jwt

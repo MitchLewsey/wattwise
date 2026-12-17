@@ -1,8 +1,11 @@
 // import { Link, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
+import { get_user_by_email } from "../../services/users";
+import { useNavigate } from "react-router-dom";
 
 export function ProfilePage() {
+  const navigate = useNavigate();
+
   const user_email = localStorage.getItem("email")
   const [user, setUser] = useState({})
 
@@ -10,20 +13,18 @@ export function ProfilePage() {
     // Define an async function inside useEffect
     const fetchUser = async () => {
       try {
-        const response = await fetch(`${BACKEND_URL}/users/email/${user_email}`);
-        if (!response.ok) {
-          throw new Error('Failed to fetch user');
-        }
-        const data = await response.json();
-        setUser(data);
+        const response = await get_user_by_email(user_email);
+        setUser(response);
       } catch (err) {
         console.log(err.message);
       }
     };
     if (user_email) {
       fetchUser();
+    } else {
+      navigate("/login")
     }
-  }, [user_email]);
+  }, [user_email, navigate]);
 
 
   return (

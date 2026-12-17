@@ -10,16 +10,14 @@ export async function get_user_by_email(email) {
     }
   };
 
-  const response = await fetch(`${BACKEND_URL}/user/email/${email}`, requestOptions);
+  const response = await fetch(`${BACKEND_URL}/users/email/${email}`, requestOptions);
 
-  // docs: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/201
-  if (response.status === 201) {
+  if (response.status === 200) {
     let data = await response.json();
-    console.log(data)
-    return data.token;
+    return data;
   } else {
     throw new Error(
-      `Received status ${response.status} when logging in. Expected 201`
+      `Received status ${response.status} when logging in. Expected 200`
     );
   }
 }
