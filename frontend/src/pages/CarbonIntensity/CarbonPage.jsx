@@ -7,7 +7,7 @@ import { useState, useEffect } from "react";
 
 export function CarbonPage() {
   const { postcode } = useParams();
-  const [pagePostcode, setPagePostcode] = useState(postcode)
+  const [ pagePostcode, setPagePostcode ] = useState(postcode)
 
   useEffect(() => {
     setPagePostcode(postcode);
