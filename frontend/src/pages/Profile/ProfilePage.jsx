@@ -27,7 +27,9 @@ export function ProfilePage() {
     }
   }, [user_email, navigate]);
 
-
+  if (!user_email)
+    return null;
+  
   return (
     <div className="profile">
       <div className="profile-container">

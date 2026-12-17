@@ -41,7 +41,7 @@ describe("Profile page", () => {
     });
 
     test("Displays profile header", async () => {
-        getItemMock.mockReturnValue(null);
+        getItemMock.mockReturnValue("test@test.com");
 
         render(
         <BrowserRouter>
@@ -53,6 +53,20 @@ describe("Profile page", () => {
         expect(heading).toBeDefined()
     });
 
+    test("Redirects to login and renders nothing when no email is in localStorage", () => {
+    getItemMock.mockReturnValue(null);
+
+    const { container } = render(
+        <BrowserRouter>
+            <ProfilePage />
+        </BrowserRouter>
+        );
+
+    expect(mockNavigate).toHaveBeenCalledWith("/login");
+    expect(get_user_by_email).not.toHaveBeenCalled();
+    expect(container.firstChild).toBeNull();
+    });
+
     test("Displays user info", async () => {
         getItemMock.mockReturnValue("test@test.com");
 
@@ -60,7 +74,7 @@ describe("Profile page", () => {
             "id": 1,
             "email": "test@test.com"
         }
-        
+
         vi.mocked(get_user_by_email).mockResolvedValue(mockUser);
 
         render(
