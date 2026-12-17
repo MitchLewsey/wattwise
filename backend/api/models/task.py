@@ -5,12 +5,10 @@ This module contains the Task model for the database.
 from django.db import models
 from .user import User
 
-"""
-A task a user wants to schedule, e.g. 'Run the washing machine'.
-"""
-
 
 class Task(models.Model):
+    """A task a user wants to schedule, e.g. 'Run the washing machine'."""
+
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="tasks")
     title = models.CharField(max_length=50)
     start_time = models.DateTimeField(blank=False)
@@ -18,7 +16,7 @@ class Task(models.Model):
     location = models.CharField(max_length=50)
 
     def __str__(self):
-        return f"{self.title} ({self.start_time:%d %b %H:%M})"
+        return f"{self.title} ({self.start_time:%d %b %H:%M}) at {self.location}"
 
     def to_dict(self):
         """
@@ -32,4 +30,3 @@ class Task(models.Model):
             "end_time": self.end_time.isoformat(),
             "location": self.location,
         }
-
