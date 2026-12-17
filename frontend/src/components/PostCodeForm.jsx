@@ -1,13 +1,10 @@
-import { useNavigate } from "react-router-dom";
 import { useState} from "react";
 import './PostCodeForm.css'
 
-function PostCodeForm(props) {
+function PostCodeForm({ postCodeSetter }) {
 
     const [postcode, setPostcode] = useState("");
     const [postcodeError, setPostcodeError] = useState([]);
-    const navigate = useNavigate();
-    const postCodeSetter = props.postCodeSetter();
 
     // Logic to handle and show data on Carbon intensity in relation to Postcode
     async function handleSubmit(event) {
@@ -29,17 +26,8 @@ function PostCodeForm(props) {
             }
         }
         else {
-            // setPostcodeError([])
-            // localStorage.setItem("pendingPostcode", postcode);
-            // navigate("/signup");
-            console.log("good")
-        }
-
-        try {
+            setPostcodeError([])
             postCodeSetter(postcode)
-        } catch (err) {
-            console.error(err);
-            setPostcodeError(["Your Postcode could not be fetched at this time"])
         }
     }
 
