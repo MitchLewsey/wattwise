@@ -13,8 +13,13 @@ export function LoginPage() {
     try {
       const token = await login(email, password);
       localStorage.setItem("token", token);
-      // TODO -  Udate to where we want logged in users to go. 
-      navigate("/"); 
+      localStorage.setItem("email", email);
+      const savedPostcode = localStorage.getItem("pendingPostcode");
+      if (savedPostcode) {
+        navigate(`/carbon/${encodeURIComponent(savedPostcode)}`);
+      } else {
+        navigate("/"); // Fallback if they logged in directly without entering a postcode first
+      }
     } catch (err) {
       console.error(err);
       navigate("/login");
@@ -47,7 +52,7 @@ export function LoginPage() {
           value={password}
           onChange={handlePasswordChange}
         />
-        <input role="submit-button" id="submit" type="submit" value="Submit" />
+        <input role="submit" id="submit" type="submit" value="Submit" />
       </form>
     </>
   );
