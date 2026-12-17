@@ -20,6 +20,22 @@ vi.mock("react-router-dom", async() => {
     useNavigate: useNavigateMock };
 });
 
+const localStorageMock = (() => {
+  let store = {};
+  return {
+    getItem: vi.fn((key) => store[key] ?? null),
+    setItem: vi.fn((key, value) => {
+      store[key] = value;
+    }),
+    clear: vi.fn(() => {
+      store = {};
+    }),
+  };
+})();
+
+vi.stubGlobal("localStorage", localStorageMock);
+
+
 // Mocking the login service
 vi.mock("../../src/services/authentication", () => {
   const loginMock = vi.fn();

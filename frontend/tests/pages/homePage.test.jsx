@@ -16,6 +16,21 @@ vi.mock("react-router-dom", async () => {
   };
 });
 
+const localStorageMock = (() => {
+  let store = {};
+  return {
+    getItem: (key) => store[key] ?? null,
+    setItem: (key, value) => {
+      store[key] = value;
+    },
+    clear: () => {
+      store = {};
+    },
+  };
+})();
+
+vi.stubGlobal("localStorage", localStorageMock);
+
 describe("Home Page", () => {
   test("displays app header", () => {
     // We need the Browser Router so that the Link elements load correctly
