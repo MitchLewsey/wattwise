@@ -6,15 +6,8 @@ from django.db import IntegrityError
 from api.models.task import Task
 from api.models.user import User
 
-# Times reused across tests. Plain datetimes, so no database is needed here.
 START_TIME = datetime(2026, 12, 20, 9, 0, tzinfo=timezone.utc)
 END_TIME = datetime(2026, 12, 20, 9, 2, tzinfo=timezone.utc)
-
-
-# Fixtures: pytest runs each one fresh for every test that names it as an argument,
-# inside that test's database transaction, so tests never share or leak data.
-# Tests refer to them by the name="..." value. The functions are called fixture_*
-# so pylint doesn't flag test arguments for shadowing them.
 
 @pytest.fixture(name="user_1")
 def fixture_user_1():
