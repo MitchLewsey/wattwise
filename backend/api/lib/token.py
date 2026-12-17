@@ -4,10 +4,8 @@ This module contains functions to generate and verify JWT tokens for authenticat
 """
 
 import os
-from datetime import datetime, timedelta, timezone, UTC
+from datetime import UTC, datetime, timedelta
 from functools import wraps
-
-import jwt
 
 import jwt
 from django.http import JsonResponse
