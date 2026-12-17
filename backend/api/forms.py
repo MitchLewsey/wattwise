@@ -1,3 +1,5 @@
+import re
+
 from django import forms
 from django.contrib.auth.password_validation import validate_password
 
@@ -7,9 +9,12 @@ from .models.user import User
 class SignUpForm(forms.Form):
     email = forms.EmailField()
     password = forms.CharField()
-    first_name = forms.CharField()
-    last_name = forms.CharField()
-    postcode = forms.CharField()
+    first_name = forms.CharField(max_length=150)
+    last_name = forms.CharField(max_length=150)
+    postcode = forms.RegexField(
+        regex=re.compile(r"^[A-Z]{1,2}[0-9][A-Z0-9]? ?[0-9][A-Z]{2}$", re.IGNORECASE),
+        error_messages={"invalid": "Enter a valid UK postcode."},
+    )
 
     def clean_email(self):
         email = self.cleaned_data["email"].lower()

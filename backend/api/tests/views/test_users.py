@@ -145,3 +145,57 @@ def test_create_user_password_similar_to_email(payload):
 
     assert response.status_code == 400
     assert "password" in response.json()["errors"]
+
+
+@pytest.mark.parametrize("postcode", ["12345", "ABC", "SE22", "hello world"])
+@pytest.mark.django_db
+def test_create_user_invalid_postcode(payload, postcode):
+    client = Client()
+
+    response = client.post(
+        "/api/users",
+        {**payload, "postcode": postcode},
+        content_type="application/json",
+    )
+
+    assert response.status_code == 400
+    assert "postcode" in response.json()["errors"]
+    assert User.objects.count() == 0
+
+
+@pytest.mark.parametrize(
+    "postcode", ["SE22 2BB", "M1 1AE", "EC1A 1BB", "W1A 0AX", "se22 2bb"]
+)
+@pytest.mark.django_db
+def test_create_user_valid_postcode(payload, postcode):
+    client = Client()
+
+    response = client.post(
+        "/api/users",
+        {
+            **payload,
+            "postcode": postcode,
+            "email": postcode.replace(" ", "").lower() + "@test.com",
+        },
+        content_type="application/json",
+    )
+
+    assert response.status_code == 201
+
+
+@pytest.mark.parametrize("field", ["first_name", "last_name"])
+@pytest.mark.django_db
+def test_create_user_name_too_long(payload, field):
+    client = Client()
+
+    response = client.post(
+        "/api/users",
+        {
+            **payload,
+            field: "a" * 151,
+        },
+        content_type="application/json",
+    )
+
+    assert response.status_code == 400
+    assert field in response.json()["errors"]
