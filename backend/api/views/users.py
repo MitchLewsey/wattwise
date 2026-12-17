@@ -40,7 +40,7 @@ def get_user_by_id(request, user_id):
                             "email": user.email}, status = 200)
     except User.DoesNotExist:
         return JsonResponse({'error': 'User not found'}, status=404)
-    except Exception as e:
+    except TypeError as e:
         return JsonResponse({'error': str(e)}, status=400)
 
 def get_user_by_email(request, user_email):
@@ -55,6 +55,6 @@ def get_user_by_email(request, user_email):
         return JsonResponse({"id": user.id,
                             "email": user_email}, status=200)
     except User.DoesNotExist:
-            return JsonResponse({'error': 'User not found'}, status=404)
-    except Exception as e:
+        return JsonResponse({'error': 'User not found'}, status=404)
+    except TypeError as e:
         return JsonResponse({'error': str(e)}, status=400)
