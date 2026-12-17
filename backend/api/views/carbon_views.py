@@ -10,7 +10,7 @@ from ..lib.carbon_intensity import (
 )
 
 # Try and call the fetch_postcode_intensity to return carbon intensity data
-def postcode_carbon_view(request, postcode):
+def postcode_carbon_view(_request, postcode):
     try:
         data = fetch_postcode_intensity(postcode)
         return JsonResponse(data, safe=False)
@@ -23,15 +23,15 @@ def postcode_carbon_view(request, postcode):
         return JsonResponse({"error": "Unable to reach Carbon Intensity API"}, status=503)
 
 # Try and call the postcode_forecast_view to return forecast data
-def postcode_forecast_view(request, postcode):
-    iso_from = request.GET.get("from") or timezone.now().strftime("%Y-%m-%dT%H:%MZ")
+def postcode_forecast_view(_request, postcode):
+    iso_from = _request.GET.get("from") or timezone.now().strftime("%Y-%m-%dT%H:%MZ")
     try:
         data = fetch_postcode_forecast_48h(postcode, iso_from)
         return JsonResponse(data, safe=False)
     except requests.RequestException:
         return JsonResponse({"error": "Unable to fetch 48h forecast"}, status=503)
 
-def all_regions_carbon_view(request):
+def all_regions_carbon_view(_request):
     try:
         data = fetch_all_regions()
         return JsonResponse(data, safe=False)
