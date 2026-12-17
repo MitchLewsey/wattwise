@@ -12,10 +12,3 @@
   justify-content: center;
 }
 
-.postCodeForm {
-  display: flex;
-  flex-direction: column;
-  font-weight: bold;
-  font-size: medium;
-  text-align: left;
-}

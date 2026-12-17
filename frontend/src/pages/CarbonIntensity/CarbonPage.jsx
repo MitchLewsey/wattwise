@@ -2,15 +2,23 @@ import { useParams, useNavigate } from "react-router-dom";
 import CarbonIntensityGraph from "../../components/CarbonIntensityGraph";
 import "../../components/CarbonGraph.css";
 import "./CarbonPage.css"
+import PostCodeForm from "../../components/PostCodeForm";
+import { useState, useEffect } from "react";
 
 export function CarbonPage() {
   const { postcode } = useParams();
   const navigate = useNavigate();
+  const [pagePostcode, setPagePostcode] = useState(postcode)
+
+  useEffect(() => {
+
+    setPagePostcode(pagePostcode)
+
+  }, [pagePostcode]);
 
   return (
     <div style={{ maxWidth: "1000px", margin: "0 auto", padding: "32px 20px" }}>
       <button
-        onClick={() => navigate("/")}
         style={{
           marginBottom: "16px",
           padding: "8px 16px",
@@ -24,7 +32,8 @@ export function CarbonPage() {
         ← Change postcode
       </button>
 
-      <CarbonIntensityGraph postcode={postcode} />
+      <PostCodeForm props={setPagePostcode}/>
+      <CarbonIntensityGraph postcode={pagePostcode} />
     </div>
   );
 }
