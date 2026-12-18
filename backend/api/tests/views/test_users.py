@@ -4,8 +4,8 @@ from django.test import Client
 from api.models.user import User
 
 
-@pytest.fixture
-def payload():
+@pytest.fixture(name="payload")
+def payload_fixture():
     return {
         "email": "test@test.com",
         "password": "strongtestpassword1!",
