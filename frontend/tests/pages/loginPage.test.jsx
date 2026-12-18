@@ -1,14 +1,15 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { vi } from "vitest";
-import { BrowserRouter, useNavigate } from "react-router-dom";
+import { BrowserRouter } from "react-router-dom";
 import { login } from "../../src/services/authentication";
 import { LoginPage } from "../../src/pages/Login/LoginPage";
 
+const mockNavigate = vi.fn();
+
 vi.mock("react-router-dom", async() => {
   const actual = await vi.importActual("react-router-dom");
-  const navigateMock = vi.fn();
-  const useNavigateMock = () => navigateMock; // Create a mock function for useNavigate
+  const useNavigateMock = () => mockNavigate; // Create a mock function for useNavigate
   return {
   ...actual,
     Link: ({ children, to, ...props }) => (
@@ -47,7 +48,7 @@ async function completeLoginForm() {
 
   const emailInputEl = screen.getByLabelText("Email:");
   const passwordInputEl = screen.getByLabelText("Password:");
-  const submitButtonEl = screen.getByRole("submit-button");
+  const submitButtonEl = screen.getByRole("submit");
 
   await user.type(emailInputEl, "test@email.com");
   await user.type(passwordInputEl, "1234");
@@ -57,7 +58,17 @@ async function completeLoginForm() {
 describe("Login Page", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    localStorageMock.clear();
+
+    // mock local storage
+    Object.defineProperty(window, "localStorage", {
+      value: {
+        getItem: vi.fn(),
+        setItem: vi.fn(),
+        removeItem: vi.fn(),
+        clear: vi.fn(),
+      },
+      writable: true,
+    });
   });
 
   test("allows a user to login", async () => {
@@ -68,26 +79,23 @@ describe("Login Page", () => {
     expect(login).toHaveBeenCalledWith("test@email.com", "1234");
   });
 
-  test("navigates to /carbon/<postcode> on successful login", async () => {
-    localStorage.setItem("pendingPostcode", "EC1A 5QT");
+  test("navigates to / on successful login", async () => {
     render(<BrowserRouter><LoginPage /></BrowserRouter>)
 
     login.mockResolvedValue("secrettoken123");
-    const navigateMock = useNavigate();
 
     await completeLoginForm();
 
-    expect(navigateMock).toHaveBeenCalledWith("/carbon/EC1A%205QT");
+    expect(mockNavigate).toHaveBeenCalledWith("/");
   });
 
   test("navigates to /login on unsuccessful login", async () => {
     render(<BrowserRouter><LoginPage /></BrowserRouter>);
 
     login.mockRejectedValue(new Error("Error logging in"));
-    const navigateMock = useNavigate();
 
     await completeLoginForm();
 
-    expect(navigateMock).toHaveBeenCalledWith("/login");
+    expect(mockNavigate).toHaveBeenCalledWith("/login");
   });
 });

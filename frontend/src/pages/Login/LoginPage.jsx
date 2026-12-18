@@ -13,6 +13,7 @@ export function LoginPage() {
     try {
       const token = await login(email, password);
       localStorage.setItem("token", token);
+      localStorage.setItem("email", email);
       const savedPostcode = localStorage.getItem("pendingPostcode");
       if (savedPostcode) {
         navigate(`/carbon/${encodeURIComponent(savedPostcode)}`);
@@ -51,7 +52,7 @@ export function LoginPage() {
           value={password}
           onChange={handlePasswordChange}
         />
-        <input role="submit-button" id="submit" type="submit" value="Submit" />
+        <input role="submit" id="submit" type="submit" value="Submit" />
       </form>
     </>
   );
