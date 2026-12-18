@@ -59,7 +59,7 @@ export function SignupPage() {
 				<input
 					id="email"
 					name="email"
-					type="text"
+					type="email"
 					value={formValues.email}
 					onChange={handleChange}
 				/>
