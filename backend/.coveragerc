@@ -1,0 +1,10 @@
+[run]
+source =
+    api
+    backend
+omit =
+    */tests/*
+    */conftest.py
+    */migrations/*
+    backend/asgi.py
+    backend/wsgi.py
