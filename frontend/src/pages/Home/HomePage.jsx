@@ -1,11 +1,13 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useState} from "react";
+import LineGraph from "../../components/CarbonIntensityGraph";
 import "./HomePage.css";
 
 export function HomePage() {
 
   const [postcode, setPostcode] = useState("");
   const [postcodeError, setPostcodeError] = useState([]);
+  const [submitteedPostcode, setSubmittedPostcode] = useState("");
   const navigate = useNavigate();
 
   // Logic to handle and show data on Carbon intensity in relation to Postcode
@@ -28,9 +30,12 @@ export function HomePage() {
         }
       }
       else {
-        setPostcodeError([])
-        localStorage.setItem("pendingPostcode", postcode);
-        navigate("/signup");
+        const cleanPostcode = postcode.trim().toUpperCase();
+        setPostcodeError([]);
+        setPostcode(cleanPostcode);
+        setSubmittedPostcode(cleanPostcode);
+        
+
       }
 
       try {
@@ -68,6 +73,7 @@ export function HomePage() {
           </form>
         </div>
       </div>
+      {submitteedPostcode && <LineGraph postcode={submitteedPostcode} />}
     </>
   );
 }

@@ -1,5 +1,20 @@
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+    font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --color-soot: #101215;     /* Page background */
+  --color-graphite: #1B1E22; /* Cards */
+  --color-slate: #272B31;    /* Raised surfaces / inputs / tooltip */
+  --color-charcoal: #3A3F46; /* Borders */
+  --color-ash: #8B929A;      /* Muted text & axes */
+  --color-diamond: #E6E9EC;  /* Main text */
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
 }
 
 a {
@@ -14,7 +29,6 @@ a:hover {
 
 body {
   margin: 0;
-  display: flex;
   min-width: 320px;
   min-height: 100vh;
 }

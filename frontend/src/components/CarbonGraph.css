@@ -1,13 +1,4 @@
 
-:root {
-  --color-soot: #101215;     /* Page background */
-  --color-graphite: #1B1E22; /* Cards */
-  --color-slate: #272B31;    /* Raised surfaces / inputs / tooltip */
-  --color-charcoal: #3A3F46; /* Borders */
-  --color-ash: #8B929A;      /* Muted text & axes */
-  --color-diamond: #E6E9EC;  /* Main text */
-}
-
 .carbon-error-state {
   display: flex;
   flex-direction: column;
