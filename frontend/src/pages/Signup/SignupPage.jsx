@@ -2,6 +2,18 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { signup, SignupValidationError } from "../../services/authentication";
 
+function FieldErrors({ errors }) {
+	if (!errors) return null;
+
+	return (
+		<ul>
+			{errors.map((error, index) => (
+				<li key={index}>{error}</li>
+			))}
+		</ul>
+	);
+}
+
 export function SignupPage() {
 	const [formValues, setFormValues] = useState({
 		email: "",
@@ -40,9 +52,7 @@ export function SignupPage() {
 	return (
 		<>
 			<h2>Signup</h2>
-			{generalError && (
-				<p className="general-error">Something went wrong. Please try again.</p>
-			)}
+			{generalError && <p className="general-error">{generalError}</p>}
 
 			<form onSubmit={handleSubmit}>
 				<label htmlFor="email">Email:</label>
@@ -53,13 +63,7 @@ export function SignupPage() {
 					value={formValues.email}
 					onChange={handleChange}
 				/>
-				{fieldErrors.email && (
-					<ul>
-						{fieldErrors.email?.map((error, index) => (
-							<li key={index}>{error}</li>
-						))}
-					</ul>
-				)}
+				<FieldErrors errors={fieldErrors.email} />
 				<label htmlFor="password">Password:</label>
 				<input
 					placeholder="Password"
@@ -69,13 +73,7 @@ export function SignupPage() {
 					value={formValues.password}
 					onChange={handleChange}
 				/>
-				{fieldErrors.password && (
-					<ul>
-						{fieldErrors.password?.map((error, index) => (
-							<li key={index}>{error}</li>
-						))}
-					</ul>
-				)}
+				<FieldErrors errors={fieldErrors.password} />
 				<label htmlFor="postcode">Postcode:</label>
 				<input
 					placeholder="Postcode"
@@ -86,13 +84,7 @@ export function SignupPage() {
 					value={formValues.postcode}
 					onChange={handleChange}
 				/>
-				{fieldErrors.postcode && (
-					<ul>
-						{fieldErrors.postcode?.map((error, index) => (
-							<li key={index}>{error}</li>
-						))}
-					</ul>
-				)}
+				<FieldErrors errors={fieldErrors.postcode} />
 				<label htmlFor="firstName">First name:</label>
 				<input
 					placeholder="firstName"
@@ -102,13 +94,7 @@ export function SignupPage() {
 					value={formValues.firstName}
 					onChange={handleChange}
 				/>
-				{fieldErrors.firstName && (
-					<ul>
-						{fieldErrors.firstName?.map((error, index) => (
-							<li key={index}>{error}</li>
-						))}
-					</ul>
-				)}
+				<FieldErrors errors={fieldErrors.firstName} />
 				<label htmlFor="lastName">Last name:</label>
 				<input
 					placeholder="lastName"
@@ -118,13 +104,7 @@ export function SignupPage() {
 					value={formValues.lastName}
 					onChange={handleChange}
 				/>
-				{fieldErrors.lastName && (
-					<ul>
-						{fieldErrors.lastName?.map((error, index) => (
-							<li key={index}>{error}</li>
-						))}
-					</ul>
-				)}
+				<FieldErrors errors={fieldErrors.lastName} />
 				<input role="submit-button" id="submit" type="submit" value="Submit" />
 			</form>
 		</>
