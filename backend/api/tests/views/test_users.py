@@ -226,7 +226,7 @@ def test_get_user_by_id_fails_with_no_matching_users():
     assert response.status_code == 404
     assert response.json()["error"] == "User not found"
 
-
+@pytest.mark.django_db
 def test_get_user_by_email():
     client = Client()
     user = User.objects.create(email="test@test.com", password="secretpassword")
