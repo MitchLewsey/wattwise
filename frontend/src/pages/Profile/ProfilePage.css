@@ -1,0 +1,21 @@
+.profile {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-container{
+  display: flex;
+  flex-direction: column;
+  padding: 10%;
+  width: 70vw;
+}
+
+.details-container{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+}
