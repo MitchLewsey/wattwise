@@ -9,15 +9,15 @@ const band_styles = {
 }
 
 const fuel_colours = {
-   biomass: "#16a34a",
-   coal: "#404040" ,
-   imports: "#f472b6",
-   gas: "#737373",
-   nuclear: "#7c3aed",
-   other: "#a3a3a3",
-   hydro:"#06b6d4",
-   solar:"#facc15",
-   wind:"#2563eb",  
+    biomass: "#16a34a",
+    coal: "#404040" ,
+    imports: "#f472b6",
+    gas: "#737373",
+    nuclear: "#7c3aed",
+    other: "#a3a3a3",
+    hydro:"#06b6d4",
+    solar:"#facc15",
+    wind:"#2563eb",  
 }
 
 
@@ -57,13 +57,13 @@ export default function CustomTooltip({active, payload}) {
 
             <div className="tooltip-mix-breakdown">
                 {Highestfour.map((fuel) => (
-                   <div key={fuel.fuel} className="tooltip-fuel-row">
-                    <div className="tooltip-fuel-label">
-                        <span className="tooltip-fuel-bar" style={{backgroundColor: fuel_colours[fuel.fuel.toLowerCase()]}}/>
-                        <span className="tooltip-fuel-name">{fuel.fuel}</span>
-                   </div>
-                    <span className="tooltip-fuel-perc">{fuel.perc}%</span>
-                   </div>
+                    <div key={fuel.fuel} className="tooltip-fuel-row">
+                        <div className="tooltip-fuel-label">
+                            <span className="tooltip-fuel-bar" style={{backgroundColor: fuel_colours[fuel.fuel.toLowerCase()]}}/>
+                            <span className="tooltip-fuel-name">{fuel.fuel}</span>
+                        </div>
+                        <span className="tooltip-fuel-perc">{fuel.perc}%</span>
+                    </div>
                 ))}
 
             </div>
