@@ -26,9 +26,7 @@ class PostcodeCarbonViewTests(SimpleTestCase):
         response = self.client.get("/api/carbon/BAD/")
 
         self.assertEqual(response.status_code, 404)
-        self.assertEqual(
-            response.json(), {"error": "Invalid outer postcode or NESO error"}
-        )
+        self.assertEqual(response.json(), {"error": "Invalid outer postcode or NESO error"})
 
     @patch(f"{VIEWS}.fetch_postcode_intensity")
     def test_returns_503_when_api_unreachable(self, mock_fetch):
@@ -37,9 +35,7 @@ class PostcodeCarbonViewTests(SimpleTestCase):
         response = self.client.get("/api/carbon/SE1/")
 
         self.assertEqual(response.status_code, 503)
-        self.assertEqual(
-            response.json(), {"error": "Unable to reach Carbon Intensity API"}
-        )
+        self.assertEqual(response.json(), {"error": "Unable to reach Carbon Intensity API"})
 
 
 class PostcodeForecastViewTests(SimpleTestCase):
